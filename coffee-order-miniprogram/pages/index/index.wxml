@@ -1,0 +1,169 @@
+<view class="page-body">
+  <view class="hero">
+    <view class="hero-top">
+      <view>
+        <view class="hero-title">今日咖啡</view>
+        <view class="hero-sub">手工现磨 · 门店直送</view>
+      </view>
+      <view class="hero-points">
+        <text class="hero-points-num">{{points}}</text>
+        <text class="hero-points-label">积分</text>
+      </view>
+    </view>
+
+    <view class="shop-bar" bindtap="onOpenShopPicker">
+      <text class="shop-bar-icon">📍</text>
+      <view class="shop-bar-main">
+        <text class="shop-bar-name">{{currentShop.name}}</text>
+        <text class="shop-bar-meta">{{currentShop.distance}} km · {{currentShop.business}} · 配送 ¥{{currentShop.deliveryFee}}</text>
+      </view>
+      <text class="shop-bar-switch">切换 ▾</text>
+    </view>
+
+    <view class="shop-bar">
+      <text class="shop-bar-icon">🪑</text>
+      <view class="shop-bar-main">
+        <text class="shop-bar-name">桌号 {{tableNo}}</text>
+        <text class="shop-bar-meta">选好桌号后下单，商家端会看到桌号</text>
+      </view>
+      <picker mode="selector" range="{{tableOptions}}" value="{{tableIndex}}" bindchange="onPickTable">
+        <text class="shop-bar-switch">切换 ▾</text>
+      </picker>
+    </view>
+  </view>
+
+  <view class="search-row">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input
+        class="search-input"
+        placeholder="搜索咖啡名称或口味"
+        value="{{keyword}}"
+        confirm-type="search"
+        bindinput="onSearchInput"
+      />
+      <text class="search-clear" wx:if="{{keyword}}" bindtap="onClearSearch">✕</text>
+    </view>
+    <view class="fav-toggle {{showFavorites ? 'fav-toggle-active' : ''}}" bindtap="onToggleFavorites">
+      <text class="fav-toggle-icon">♥</text>
+    </view>
+  </view>
+
+  <scroll-view class="cat-bar" scroll-x="true" enhanced="true" show-scrollbar="false">
+    <view class="cat-list">
+      <view
+        wx:for="{{categories}}"
+        wx:key="id"
+        class="cat-item {{currentCategory === item.id ? 'cat-item-active' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onSelectCategory"
+      >{{item.name}}</view>
+    </view>
+  </scroll-view>
+
+  <view class="drink-list">
+    <view class="result-hint" wx:if="{{keyword || showFavorites}}">
+      找到 {{drinks.length}} 款饮品
+    </view>
+    <view class="empty" wx:if="{{drinks.length === 0}}">
+      <view class="empty-emoji">🫙</view>
+      <view class="empty-text">没有匹配的饮品</view>
+    </view>
+    <drink-card
+      wx:for="{{drinks}}"
+      wx:key="id"
+      drink="{{item}}"
+      favorited="{{item.favorited}}"
+      bind:open="onOpenPanel"
+      bind:favorite="onToggleFavorite"
+    ></drink-card>
+  </view>
+
+  <view class="cart-bar">
+    <view class="cart-icon-wrap" bindtap="onGoCart">
+      <text class="cart-icon">🛒</text>
+      <text class="cart-count" wx:if="{{cartCount > 0}}">{{cartCount}}</text>
+    </view>
+    <view class="cart-sum" bindtap="onGoCart">
+      <text class="price"><text class="price-symbol">¥</text>{{cartTotal}}</text>
+    </view>
+    <view class="cart-go" bindtap="onGoCart">去结算</view>
+  </view>
+
+  <shop-picker
+    visible="{{showShopPicker}}"
+    shops="{{shops}}"
+    current-id="{{currentShop.id}}"
+    bind:select="onSelectShop"
+    bind:close="onCloseShopPicker"
+  ></shop-picker>
+
+  <view class="mask" wx:if="{{showPanel}}" bindtap="onClosePanel">
+    <view class="panel" catchtap="onPreventBubble">
+      <view class="panel-head">
+        <view class="panel-name">{{currentDrink.name}}</view>
+        <view class="panel-close" bindtap="onClosePanel">✕</view>
+      </view>
+      <view class="panel-sub">{{currentDrink.subtitle}}</view>
+
+      <view class="opt-group">
+        <view class="opt-label">杯型</view>
+        <view class="opt-row">
+          <view
+            wx:for="{{sizes}}"
+            wx:key="id"
+            class="opt-chip {{selectedSize === item.id ? 'opt-chip-active' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="onPickSize"
+          >{{item.label}}<text wx:if="{{item.delta > 0}}" class="opt-extra"> +{{item.delta}}</text></view>
+        </view>
+      </view>
+
+      <view class="opt-group">
+        <view class="opt-label">温度</view>
+        <view class="opt-row">
+          <view
+            wx:for="{{temps}}"
+            wx:key="id"
+            class="opt-chip {{selectedTemp === item.id ? 'opt-chip-active' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="onPickTemp"
+          >{{item.label}}</view>
+        </view>
+      </view>
+
+      <view class="opt-group">
+        <view class="opt-label">甜度</view>
+        <view class="opt-row">
+          <view
+            wx:for="{{sugars}}"
+            wx:key="id"
+            class="opt-chip {{selectedSugar === item.id ? 'opt-chip-active' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="onPickSugar"
+          >{{item.label}}</view>
+        </view>
+      </view>
+
+      <view class="opt-group" wx:if="{{availableExtras.length > 0}}">
+        <view class="opt-label">加料（可多选）</view>
+        <view class="opt-row">
+          <view
+            wx:for="{{availableExtras}}"
+            wx:key="id"
+            class="opt-chip {{selectedExtraIds[item.id] ? 'opt-chip-active' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="onToggleExtra"
+          >{{item.name}}<text class="opt-extra"> +{{item.price}}</text></view>
+        </view>
+      </view>
+
+      <view class="panel-foot">
+        <view class="panel-price price">
+          <text class="price-symbol">¥</text>{{currentPrice}}
+        </view>
+        <view class="btn-primary panel-add" bindtap="onConfirmAdd">加入购物车</view>
+      </view>
+    </view>
+  </view>
+</view>

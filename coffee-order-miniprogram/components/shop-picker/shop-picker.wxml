@@ -1,0 +1,33 @@
+<view class="mask" wx:if="{{visible}}" bindtap="onClose">
+  <view class="panel" catchtap="onPreventBubble">
+    <view class="panel-head">
+      <text class="panel-title">选择门店</text>
+      <text class="panel-close" bindtap="onClose">✕</text>
+    </view>
+    <view class="panel-sub">不同门店的配送费与营业时间不同</view>
+
+    <view class="shop-list">
+      <view
+        class="shop-item {{currentId === item.id ? 'shop-item-active' : ''}}"
+        wx:for="{{shops}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onSelect"
+      >
+        <view class="shop-main">
+          <view class="shop-name-row">
+            <text class="shop-name">{{item.name}}</text>
+            <text class="shop-tag {{item.business === '营业中' ? 'shop-tag-open' : ''}}">{{item.business}}</text>
+          </view>
+          <view class="shop-addr">{{item.address}}</view>
+          <view class="shop-meta">
+            <text class="shop-hours">{{item.openHours}}</text>
+            <text class="shop-distance">{{item.distance}} km</text>
+            <text class="shop-fee">配送 ¥{{item.deliveryFee}}</text>
+          </view>
+        </view>
+        <view class="shop-check" wx:if="{{currentId === item.id}}">✓</view>
+      </view>
+    </view>
+  </view>
+</view>

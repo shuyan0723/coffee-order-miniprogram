@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "drink-card": "/components/drink-card/drink-card",
+    "shop-picker": "/components/shop-picker/shop-picker"
+  }
+}

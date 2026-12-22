@@ -1,0 +1,156 @@
+page {
+  background-color: #f5f1ec;
+}
+
+.admin-page {
+  min-height: 100vh;
+  padding: 32rpx;
+  box-sizing: border-box;
+}
+
+.admin-head {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.admin-title {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #2c211c;
+}
+
+.admin-sub {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #9c8b80;
+}
+
+.admin-refresh {
+  padding: 14rpx 28rpx;
+  border-radius: 999rpx;
+  background-color: #6f4e37;
+  color: #ffffff;
+  font-size: 24rpx;
+}
+
+.admin-error {
+  padding: 28rpx;
+  border-radius: 24rpx;
+  background-color: #fff4f0;
+  color: #9b4a32;
+  font-size: 26rpx;
+  line-height: 40rpx;
+}
+
+.admin-error-text {
+  word-break: break-all;
+}
+
+.admin-init {
+  margin-top: 20rpx;
+  padding: 18rpx 24rpx;
+  border-radius: 999rpx;
+  background-color: #6f4e37;
+  color: #ffffff;
+  text-align: center;
+  font-size: 26rpx;
+}
+
+.admin-empty {
+  padding: 120rpx 0;
+  text-align: center;
+  color: #9c8b80;
+}
+
+.admin-empty-icon {
+  font-size: 80rpx;
+}
+
+.admin-empty-text {
+  margin-top: 16rpx;
+  font-size: 28rpx;
+}
+
+.admin-order {
+  margin-bottom: 24rpx;
+  padding: 26rpx;
+  border-radius: 24rpx;
+  background-color: #ffffff;
+  box-shadow: 0 4rpx 20rpx rgba(111, 78, 55, 0.06);
+}
+
+.admin-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin-table {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #2c211c;
+}
+
+.admin-status {
+  padding: 6rpx 18rpx;
+  border-radius: 999rpx;
+  background-color: #f7f3ef;
+  color: #6f4e37;
+  font-size: 22rpx;
+}
+
+.admin-meta {
+  margin-top: 10rpx;
+  color: #9c8b80;
+  font-size: 22rpx;
+}
+
+.admin-items {
+  margin-top: 20rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f0e9e3;
+}
+
+.admin-item {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 8rpx 0;
+  font-size: 26rpx;
+  color: #5c4a40;
+}
+
+.admin-item-name {
+  flex: 1;
+  margin-right: 16rpx;
+}
+
+.admin-item-price {
+  color: #6f4e37;
+}
+
+.admin-total {
+  margin-top: 12rpx;
+  text-align: right;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #6f4e37;
+}
+
+.admin-actions {
+  margin-top: 20rpx;
+}
+
+.admin-btn {
+  height: 72rpx;
+  line-height: 72rpx;
+  border-radius: 999rpx;
+  background-color: #6f4e37;
+  color: #ffffff;
+  text-align: center;
+  font-size: 26rpx;
+}

@@ -1,0 +1,535 @@
+.head {
+  padding: 40rpx 36rpx 24rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.head-title {
+  font-size: 42rpx;
+  font-weight: 600;
+}
+
+.head-clear {
+  font-size: 26rpx;
+  color: #9c8b80;
+  padding: 10rpx 20rpx;
+}
+
+.empty {
+  padding: 160rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.empty-emoji {
+  font-size: 96rpx;
+}
+
+.empty-text {
+  margin-top: 24rpx;
+  font-size: 28rpx;
+  color: #9c8b80;
+}
+
+.empty-btn {
+  margin-top: 40rpx;
+  padding: 20rpx 56rpx;
+  border-radius: 40rpx;
+  background-color: #6f4e37;
+  color: #ffffff;
+  font-size: 28rpx;
+}
+
+.cart-list {
+  padding: 0 32rpx 200rpx;
+}
+
+.cart-item {
+  display: flex;
+  flex-direction: row;
+  padding: 24rpx;
+  margin-bottom: 22rpx;
+}
+
+.cart-thumb {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 18rpx;
+  background-color: #f2ece6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52rpx;
+  flex: none;
+}
+
+.cart-main {
+  flex: 1;
+  margin-left: 20rpx;
+}
+
+.cart-name {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.cart-spec {
+  margin-top: 12rpx;
+}
+
+.spec-chip {
+  display: inline-block;
+  font-size: 20rpx;
+  color: #7d6a5e;
+  background-color: #f2ece6;
+  padding: 4rpx 14rpx;
+  border-radius: 16rpx;
+  margin-right: 10rpx;
+}
+
+.cart-foot {
+  margin-top: 20rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.stepper {
+  margin-left: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.step-btn {
+  width: 48rpx;
+  height: 48rpx;
+  line-height: 44rpx;
+  text-align: center;
+  border-radius: 24rpx;
+  background-color: #f2ece6;
+  color: #5c4a40;
+  font-size: 30rpx;
+}
+
+.step-num {
+  min-width: 56rpx;
+  text-align: center;
+  font-size: 28rpx;
+}
+
+.cart-del {
+  margin-left: 24rpx;
+  font-size: 24rpx;
+  color: #bdae9f;
+  padding: 8rpx 12rpx;
+}
+
+.foot-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ffffff;
+  padding: 24rpx 32rpx 40rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  box-shadow: 0 -4rpx 20rpx rgba(111, 78, 55, 0.08);
+}
+
+.foot-sum {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.foot-total {
+  font-size: 40rpx;
+}
+
+.foot-count {
+  font-size: 22rpx;
+  color: #9c8b80;
+  margin-top: 4rpx;
+}
+
+.foot-btn {
+  width: 240rpx;
+  flex: none;
+}
+
+.mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background-color: rgba(30, 20, 16, 0.5);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  z-index: 100;
+}
+
+.panel {
+  background-color: #ffffff;
+  border-radius: 40rpx 40rpx 0 0;
+  padding: 40rpx 40rpx 60rpx;
+}
+
+.panel-head {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panel-title {
+  font-size: 36rpx;
+  font-weight: 600;
+}
+
+.panel-close {
+  font-size: 34rpx;
+  color: #9c8b80;
+  padding: 0 10rpx;
+}
+
+.opt-group {
+  margin-top: 36rpx;
+}
+
+.opt-label {
+  font-size: 26rpx;
+  color: #7d6a5e;
+  margin-bottom: 18rpx;
+}
+
+.opt-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.opt-chip {
+  padding: 14rpx 30rpx;
+  margin: 0 16rpx 16rpx 0;
+  border-radius: 30rpx;
+  background-color: #f2ece6;
+  color: #5c4a40;
+  font-size: 26rpx;
+}
+
+.opt-chip-active {
+  background-color: #6f4e37;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.note-input {
+  width: 100%;
+  height: 140rpx;
+  background-color: #f7f3ef;
+  border-radius: 20rpx;
+  padding: 20rpx;
+  font-size: 26rpx;
+  box-sizing: border-box;
+}
+
+.panel-foot {
+  margin-top: 40rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.panel-price {
+  flex: 1;
+  font-size: 44rpx;
+}
+
+.panel-add {
+  width: 320rpx;
+  flex: none;
+}
+
+/* --- 结算行：门店 / 优惠券 / 积分 --- */
+.row-link {
+  padding: 22rpx 26rpx;
+  border-radius: 20rpx;
+  background-color: #f7f3ef;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.row-link-text {
+  flex: 1;
+  font-size: 26rpx;
+  color: #5c4a40;
+}
+
+.row-link-active {
+  color: #c0803b;
+  font-weight: 600;
+}
+
+.row-link-arrow {
+  font-size: 24rpx;
+  color: #9c8b80;
+}
+
+.switch {
+  width: 76rpx;
+  height: 44rpx;
+  border-radius: 22rpx;
+  background-color: #d8cec7;
+  padding: 4rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.switch-on {
+  background-color: #6f4e37;
+  justify-content: flex-end;
+}
+
+.switch-dot {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 18rpx;
+  background-color: #ffffff;
+}
+
+/* --- 金额明细 --- */
+.bill {
+  margin-top: 32rpx;
+  padding: 26rpx;
+  border-radius: 20rpx;
+  background-color: #f7f3ef;
+}
+
+.bill-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.bill-row:last-child {
+  margin-bottom: 0;
+}
+
+.bill-label {
+  font-size: 25rpx;
+  color: #7d6a5e;
+}
+
+.bill-value {
+  font-size: 26rpx;
+  color: #2c211c;
+}
+
+.bill-cut {
+  color: #3f7d4e;
+}
+
+.bill-total-row {
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 2rpx solid #e6ddd5;
+}
+
+.bill-total {
+  font-size: 38rpx;
+}
+
+/* --- 门店选择（结算内） --- */
+.shop-list {
+  margin-top: 28rpx;
+}
+
+.shop-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 26rpx;
+  margin-bottom: 20rpx;
+  border-radius: 24rpx;
+  background-color: #f8f4f0;
+  border: 2rpx solid transparent;
+}
+
+.shop-item-active {
+  background-color: #fdf6ee;
+  border-color: #c0803b;
+}
+
+.shop-main {
+  flex: 1;
+}
+
+.shop-name-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.shop-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-right: 14rpx;
+}
+
+.shop-tag {
+  font-size: 20rpx;
+  color: #9c8b80;
+  background-color: #ece5df;
+  padding: 4rpx 14rpx;
+  border-radius: 18rpx;
+}
+
+.shop-tag-open {
+  color: #3f7d4e;
+  background-color: #e6f4ea;
+}
+
+.shop-addr {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #7d6a5e;
+}
+
+.shop-meta {
+  margin-top: 12rpx;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.shop-hours,
+.shop-distance,
+.shop-fee {
+  font-size: 22rpx;
+  color: #bdae9f;
+  margin-right: 24rpx;
+}
+
+.shop-check {
+  font-size: 40rpx;
+  color: #c0803b;
+  font-weight: 700;
+  padding-left: 20rpx;
+}
+
+/* --- 优惠券选择 --- */
+.coupon-list {
+  margin-top: 28rpx;
+}
+
+.coupon-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 24rpx;
+  margin-bottom: 18rpx;
+  border-radius: 20rpx;
+  background-color: #fdf6ee;
+  border: 2rpx solid #f0dfc8;
+}
+
+.coupon-item-off {
+  background-color: #f5f2ef;
+  border-color: #ece5df;
+}
+
+.coupon-left {
+  width: 150rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-right: 2rpx dashed #e0d2c2;
+  margin-right: 24rpx;
+}
+
+.coupon-off {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #c0803b;
+}
+
+.coupon-item-off .coupon-off {
+  color: #bdae9f;
+}
+
+.coupon-cond {
+  margin-top: 4rpx;
+  font-size: 20rpx;
+  color: #bdae9f;
+}
+
+.coupon-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.coupon-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2c211c;
+}
+
+.coupon-tip {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #9c8b80;
+}
+
+.coupon-none {
+  background-color: #f7f3ef;
+  border-color: #ece5df;
+}
+
+.coupon-none-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #5c4a40;
+}
+
+.coupon-item-active {
+  border-color: #c0803b;
+  background-color: #fdf6ee;
+}
+
+.coupon-title-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.coupon-auto-tag {
+  margin-left: 12rpx;
+  padding: 2rpx 12rpx;
+  border-radius: 999rpx;
+  background-color: #c0803b;
+  color: #ffffff;
+  font-size: 18rpx;
+  line-height: 28rpx;
+}
+
+.cloud-note {
+  margin: 16rpx 0 8rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 16rpx;
+  background-color: #f7f3ef;
+  color: #9c8b80;
+  font-size: 22rpx;
+  line-height: 34rpx;
+}

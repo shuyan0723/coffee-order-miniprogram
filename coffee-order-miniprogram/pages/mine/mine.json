@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "我的",
+  "usingComponents": {
+    "shop-picker": "/components/shop-picker/shop-picker"
+  }
+}

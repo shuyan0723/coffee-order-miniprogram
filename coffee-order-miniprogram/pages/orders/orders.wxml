@@ -1,0 +1,54 @@
+<view class="page-body">
+  <view class="head">
+    <text class="head-title">我的订单</text>
+  </view>
+
+  <scroll-view class="filter-bar" scroll-x="true" enhanced="true" show-scrollbar="false">
+    <view class="filter-list">
+      <view
+        class="filter-item {{filter === item.id ? 'filter-item-active' : ''}}"
+        wx:for="{{filters}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onSelectFilter"
+      >{{item.name}}</view>
+    </view>
+  </scroll-view>
+
+  <view class="empty" wx:if="{{orders.length === 0}}">
+    <view class="empty-emoji">🧾</view>
+    <view class="empty-text">还没有订单记录</view>
+    <view class="empty-btn" bindtap="onGoMenu">去点单</view>
+  </view>
+
+  <view class="order-list" wx:else>
+    <view class="order card" wx:for="{{orders}}" wx:key="id">
+      <view class="order-head" data-id="{{item.id}}" bindtap="onOpenDetail">
+        <text class="order-id">{{item.id}}</text>
+        <text class="order-status">{{item.status}}</text>
+      </view>
+      <view class="order-time">{{item.createdAt}} · {{item.shopName}}{{item.tableNo ? ' · ' + item.tableNo + '号桌' : ''}}</view>
+
+      <view class="order-item" wx:for="{{item.items}}" wx:for-item="goods" wx:key="name">
+        <text class="order-emoji">{{goods.emoji}}</text>
+        <text class="order-name">{{goods.name}}</text>
+        <text class="order-spec">
+          {{goods.size === 'l' ? '大杯' : '中杯'}} · {{goods.temp === 'hot' ? '热' : '冰'}} · x{{goods.count}}
+        </text>
+        <text class="order-sub price">¥{{goods.price}}</text>
+      </view>
+
+      <view class="order-foot">
+        <text class="order-pickup">{{item.pickupType === 'self' ? '到店自取' : '外送'}} · {{item.pickupTime}}</text>
+        <text class="order-total price"><text class="price-symbol">¥</text>{{item.total}}</text>
+      </view>
+      <view class="order-note" wx:if="{{item.note}}">备注：{{item.note}}</view>
+      <view class="order-note" wx:if="{{item.couponDiscount > 0}}">已优惠 ¥{{item.couponDiscount}}</view>
+
+      <view class="order-actions">
+        <view class="order-btn order-btn-ghost" data-id="{{item.id}}" bindtap="onReorder">再来一单</view>
+        <view class="order-btn" data-id="{{item.id}}" bindtap="onOpenDetail">订单详情</view>
+      </view>
+    </view>
+  </view>
+</view>

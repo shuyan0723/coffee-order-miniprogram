@@ -1,0 +1,271 @@
+.status-hero {
+  padding: 48rpx 40rpx 44rpx;
+  background: linear-gradient(135deg, #6f4e37 0%, #8b6249 100%);
+  border-radius: 0 0 40rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.status-title {
+  font-size: 44rpx;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 2rpx;
+}
+
+.status-sub {
+  margin-top: 10rpx;
+  font-size: 25rpx;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.code-box {
+  margin-top: 28rpx;
+  padding: 20rpx 56rpx;
+  border-radius: 24rpx;
+  background-color: rgba(255, 255, 255, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.code-label {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.code-value {
+  margin-top: 6rpx;
+  font-size: 52rpx;
+  font-weight: 700;
+  color: #ffd79a;
+  letter-spacing: 6rpx;
+}
+
+.block {
+  margin: 24rpx 32rpx 0;
+  padding: 28rpx;
+}
+
+.block-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-bottom: 22rpx;
+}
+
+/* --- 时间轴 --- */
+.timeline {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.timeline-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.tl-dot {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 12rpx;
+  background-color: #e0d7cf;
+  z-index: 2;
+}
+
+.tl-dot-done {
+  background-color: #c0803b;
+}
+
+.tl-line {
+  position: absolute;
+  top: 11rpx;
+  left: 50%;
+  right: -50%;
+  height: 4rpx;
+  background-color: #e0d7cf;
+}
+
+.tl-text {
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  color: #bdae9f;
+}
+
+.tl-text-done {
+  color: #6f4e37;
+  font-weight: 600;
+}
+
+.advance-btn {
+  margin-top: 26rpx;
+  padding: 18rpx;
+  border-radius: 20rpx;
+  background-color: #fdf3e6;
+  color: #c0803b;
+  font-size: 26rpx;
+  text-align: center;
+}
+
+/* --- 商品 --- */
+.goods {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #f4efea;
+}
+
+.goods:last-child {
+  border-bottom: none;
+}
+
+.goods-emoji {
+  font-size: 38rpx;
+  margin-right: 16rpx;
+}
+
+.goods-main {
+  flex: 1;
+}
+
+.goods-name {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.goods-spec {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #9c8b80;
+}
+
+.goods-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.goods-price {
+  font-size: 28rpx;
+  color: #6f4e37;
+  font-weight: 600;
+}
+
+.goods-count {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #bdae9f;
+}
+
+/* --- 订单信息 --- */
+.info-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14rpx 0;
+}
+
+.info-label {
+  font-size: 25rpx;
+  color: #9c8b80;
+}
+
+.info-value {
+  font-size: 25rpx;
+  color: #2c211c;
+  max-width: 440rpx;
+  text-align: right;
+}
+
+/* --- 费用明细 --- */
+.bill-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10rpx 0;
+}
+
+.bill-label {
+  font-size: 25rpx;
+  color: #7d6a5e;
+}
+
+.bill-value {
+  font-size: 26rpx;
+  color: #2c211c;
+}
+
+.bill-cut {
+  color: #3f7d4e;
+}
+
+.bill-total-row {
+  margin-top: 14rpx;
+  padding-top: 18rpx;
+  border-top: 2rpx solid #f2ece6;
+}
+
+.bill-total {
+  font-size: 36rpx;
+}
+
+.earned {
+  margin-top: 18rpx;
+  padding: 14rpx;
+  border-radius: 16rpx;
+  background-color: #fdf3e6;
+  color: #c0803b;
+  font-size: 23rpx;
+  text-align: center;
+}
+
+/* --- 底部操作 --- */
+.actions {
+  padding: 40rpx 32rpx 60rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.action-btn {
+  width: 100%;
+}
+
+.action-back {
+  margin-top: 24rpx;
+  font-size: 26rpx;
+  color: #9c8b80;
+}
+
+.empty {
+  padding: 160rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.empty-emoji {
+  font-size: 96rpx;
+}
+
+.empty-text {
+  margin-top: 24rpx;
+  font-size: 28rpx;
+  color: #9c8b80;
+}
+
+.empty-btn {
+  margin-top: 40rpx;
+  padding: 20rpx 56rpx;
+  border-radius: 40rpx;
+  background-color: #6f4e37;
+  color: #ffffff;
+  font-size: 28rpx;
+}

@@ -1,0 +1,40 @@
+<view class="admin-page">
+  <view class="admin-head">
+    <view>
+      <view class="admin-title">商家订单</view>
+      <view class="admin-sub">{{cloudEnabled ? '每 3 秒自动刷新 · 新订单会震动提醒' : '本地演示模式：订单来自当前手机，可直接推进状态'}}</view>
+    </view>
+    <view class="admin-refresh" bindtap="onRefresh">刷新</view>
+  </view>
+
+  <view class="admin-error" wx:if="{{error}}">
+    <view class="admin-error-text">{{error}}</view>
+    <view class="admin-init" wx:if="{{errorCode === 'NO_ADMIN'}}" bindtap="onInitData">初始化云数据，并把我设为管理员</view>
+  </view>
+
+  <view class="admin-empty" wx:if="{{!error && orders.length === 0}}">
+    <view class="admin-empty-icon">🧾</view>
+    <view class="admin-empty-text">还没有订单</view>
+  </view>
+
+  <view class="admin-order" wx:for="{{orders}}" wx:key="id">
+    <view class="admin-row">
+      <view class="admin-table">{{item.tableNo ? item.tableNo + '号桌' : '未填桌号'}}</view>
+      <view class="admin-status">{{item.status}}</view>
+    </view>
+    <view class="admin-meta">订单 {{item.orderNo}} · 取餐号 {{item.pickupCode}}</view>
+
+    <view class="admin-items">
+      <view class="admin-item" wx:for="{{item.items}}" wx:for-item="goods" wx:key="name">
+        <text class="admin-item-name">{{goods.name}} × {{goods.count}}</text>
+        <text class="admin-item-price">¥{{goods.price}}</text>
+      </view>
+    </view>
+
+    <view class="admin-total">合计 ¥{{item.total}}</view>
+
+    <view class="admin-actions" wx:if="{{item.nextStatus}}">
+      <view class="admin-btn" data-id="{{item.id}}" data-next="{{item.nextStatus}}" bindtap="onUpdateStatus">推进到「{{item.nextStatus}}」</view>
+    </view>
+  </view>
+</view>

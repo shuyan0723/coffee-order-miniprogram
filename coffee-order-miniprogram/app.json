@@ -1,0 +1,53 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/cart/cart",
+    "pages/orders/orders",
+    "pages/mine/mine",
+    "pages/detail/detail",
+    "pages/success/success",
+    "pages/admin/orders/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#3E2723",
+    "navigationBarTitleText": "拾光咖啡",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F5F1EC"
+  },
+  "tabBar": {
+    "color": "#9C8B80",
+    "selectedColor": "#6F4E37",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "点单",
+        "iconPath": "images/tabbar/tab-order.png",
+        "selectedIconPath": "images/tabbar/tab-order-on.png"
+      },
+      {
+        "pagePath": "pages/cart/cart",
+        "text": "购物车",
+        "iconPath": "images/tabbar/tab-cart.png",
+        "selectedIconPath": "images/tabbar/tab-cart-on.png"
+      },
+      {
+        "pagePath": "pages/orders/orders",
+        "text": "订单",
+        "iconPath": "images/tabbar/tab-receipt.png",
+        "selectedIconPath": "images/tabbar/tab-receipt-on.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/tabbar/tab-mine.png",
+        "selectedIconPath": "images/tabbar/tab-mine-on.png"
+      }
+    ]
+  },
+  "lazyCodeLoading": "requiredComponents",
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

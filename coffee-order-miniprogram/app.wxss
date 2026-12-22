@@ -1,0 +1,60 @@
+page {
+  background-color: #f5f1ec;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  color: #2c211c;
+  font-size: 28rpx;
+}
+
+view {
+  box-sizing: border-box;
+}
+
+.page-body {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+.price {
+  color: #6f4e37;
+  font-weight: 600;
+}
+
+.price-symbol {
+  font-size: 22rpx;
+  margin-right: 2rpx;
+}
+
+.safe-bottom {
+  height: env(safe-area-inset-bottom);
+}
+
+.btn-primary {
+  background-color: #6f4e37;
+  color: #ffffff;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  line-height: 88rpx;
+  height: 88rpx;
+  text-align: center;
+}
+
+.btn-primary:active {
+  background-color: #563a28;
+}
+
+.btn-disabled {
+  background-color: #c9b8ad;
+}
+
+.card {
+  background-color: #ffffff;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(111, 78, 55, 0.06);
+}
+
+/* 弹层副标题：点单页与购物车页共用，放在全局避免页面漏引样式 */
+.panel-sub {
+  margin-top: 10rpx;
+  font-size: 25rpx;
+  color: #9c8b80;
+}

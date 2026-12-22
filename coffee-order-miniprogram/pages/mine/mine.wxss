@@ -1,0 +1,279 @@
+.hero {
+  padding: 48rpx 40rpx 40rpx;
+  background: linear-gradient(135deg, #6f4e37 0%, #8b6249 100%);
+  border-radius: 0 0 40rpx 40rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero-name {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 2rpx;
+}
+
+.hero-points {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14rpx 30rpx;
+  border-radius: 24rpx;
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.hero-points-num {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #ffd79a;
+  line-height: 1.2;
+}
+
+.hero-points-label {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.stat-row {
+  display: flex;
+  flex-direction: row;
+  margin: 0 32rpx;
+  padding: 28rpx 0;
+  background-color: #ffffff;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(111, 78, 55, 0.06);
+}
+
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-num {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #6f4e37;
+}
+
+.stat-label {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #9c8b80;
+}
+
+.block {
+  margin: 24rpx 32rpx 0;
+  padding: 28rpx;
+}
+
+.block-head {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22rpx;
+}
+
+.block-title {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.block-more {
+  font-size: 24rpx;
+  color: #9c8b80;
+}
+
+/* --- 门店 --- */
+.shop-current {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 20rpx;
+  border-radius: 20rpx;
+  background-color: #f7f3ef;
+}
+
+.shop-current-icon {
+  font-size: 32rpx;
+  margin-right: 16rpx;
+}
+
+.shop-current-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.shop-current-name {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.shop-current-addr {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #9c8b80;
+}
+
+/* --- 优惠券 --- */
+.coupon-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 22rpx 0;
+  border-bottom: 2rpx solid #f4efea;
+}
+
+.coupon-row:last-child {
+  border-bottom: none;
+}
+
+.coupon-left {
+  width: 130rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-right: 2rpx dashed #e0d2c2;
+  margin-right: 22rpx;
+}
+
+.coupon-off {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #c0803b;
+}
+
+.coupon-cond {
+  margin-top: 4rpx;
+  font-size: 19rpx;
+  color: #bdae9f;
+}
+
+.coupon-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.coupon-title {
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.coupon-tip {
+  margin-top: 6rpx;
+  font-size: 21rpx;
+  color: #9c8b80;
+}
+
+.coupon-state {
+  font-size: 23rpx;
+  color: #3f7d4e;
+  background-color: #e6f4ea;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.coupon-state-used {
+  color: #9c8b80;
+  background-color: #f2ece6;
+}
+
+.claim-btn {
+  padding: 12rpx 28rpx;
+  border-radius: 26rpx;
+  background-color: #6f4e37;
+  color: #ffffff;
+  font-size: 24rpx;
+}
+
+.claim-btn-off {
+  background-color: #d8cec5;
+  color: #8a7a6d;
+}
+
+/* --- 收藏 --- */
+.fav-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 2rpx solid #f4efea;
+}
+
+.fav-row:last-child {
+  border-bottom: none;
+}
+
+.fav-emoji {
+  font-size: 36rpx;
+  margin-right: 16rpx;
+}
+
+.fav-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.fav-name {
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.fav-sub {
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  color: #9c8b80;
+}
+
+.fav-price {
+  font-size: 27rpx;
+  margin-right: 16rpx;
+}
+
+.fav-del {
+  font-size: 23rpx;
+  color: #d9483b;
+}
+
+/* --- 快捷入口 --- */
+.quick-row {
+  display: flex;
+  flex-direction: row;
+  padding: 36rpx 32rpx 60rpx;
+}
+
+.quick-btn {
+  flex: 1;
+  margin: 0 12rpx;
+  padding: 24rpx;
+  border-radius: 24rpx;
+  background-color: #ffffff;
+  color: #6f4e37;
+  font-size: 28rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 20rpx rgba(111, 78, 55, 0.06);
+}
+
+.empty {
+  padding: 60rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.empty-emoji {
+  font-size: 72rpx;
+}
+
+.empty-text {
+  margin-top: 18rpx;
+  font-size: 25rpx;
+  color: #9c8b80;
+}

@@ -1,0 +1,116 @@
+<view class="page-body" wx:if="{{order}}">
+  <view class="status-hero">
+    <view class="status-title">{{order.status}}</view>
+    <view class="status-sub">
+      {{order.status === '制作中' ? '咖啡师正在为你制作' : (order.status === '待取餐' ? '咖啡已做好，请凭取餐号取餐' : '订单已完成，期待下次光临')}}
+    </view>
+    <view class="code-box">
+      <text class="code-label">取餐号</text>
+      <text class="code-value">{{order.pickupCode}}</text>
+    </view>
+  </view>
+
+  <view class="card block">
+    <view class="block-title">订单进度</view>
+    <view class="timeline">
+      <view class="timeline-item" wx:for="{{flow}}" wx:key="*this">
+        <view class="tl-dot {{index <= statusIndex ? 'tl-dot-done' : ''}}"></view>
+        <view class="tl-line" wx:if="{{index < flow.length - 1}}"></view>
+        <view class="tl-text {{index <= statusIndex ? 'tl-text-done' : ''}}">{{item}}</view>
+      </view>
+    </view>
+    <view class="advance-btn" wx:if="{{canAdvance && !cloudEnabled}}" bindtap="onAdvance">
+      模拟推进到下一状态
+    </view>
+  </view>
+
+  <view class="card block">
+    <view class="block-title">商品明细</view>
+    <view class="goods" wx:for="{{order.items}}" wx:key="name">
+      <text class="goods-emoji">{{item.emoji}}</text>
+      <view class="goods-main">
+        <view class="goods-name">{{item.name}}</view>
+        <view class="goods-spec">
+          {{item.size === 'l' ? '大杯' : '中杯'}} · {{item.temp === 'hot' ? '热饮' : '冰饮'}} · {{item.sugar === 'normal' ? '标准糖' : (item.sugar === 'less' ? '少糖' : '无糖')}}
+        </view>
+        <view class="goods-spec" wx:for="{{item.extras}}" wx:for-item="extra" wx:key="id">加 {{extra.name}}</view>
+      </view>
+      <view class="goods-right">
+        <text class="goods-price">¥{{item.price}}</text>
+        <text class="goods-count">x{{item.count}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card block">
+    <view class="block-title">订单信息</view>
+    <view class="info-row">
+      <text class="info-label">订单号</text>
+      <text class="info-value">{{order.id}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">下单时间</text>
+      <text class="info-value">{{order.createdAt}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">取餐方式</text>
+      <text class="info-value">{{order.pickupType === 'self' ? '到店自取' : '外送'}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">取餐时间</text>
+      <text class="info-value">{{order.pickupTime}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">取餐门店</text>
+      <text class="info-value">{{order.shopName}}</text>
+    </view>
+    <view class="info-row" wx:if="{{order.tableNo}}">
+      <text class="info-label">桌号</text>
+      <text class="info-value">{{order.tableNo}}号桌</text>
+    </view>
+    <view class="info-row" wx:if="{{order.note}}">
+      <text class="info-label">备注</text>
+      <text class="info-value">{{order.note}}</text>
+    </view>
+  </view>
+
+  <view class="card block">
+    <view class="block-title">费用明细</view>
+    <view class="bill-row">
+      <text class="bill-label">商品小计</text>
+      <text class="bill-value">¥{{order.subtotal}}</text>
+    </view>
+    <view class="bill-row" wx:if="{{order.couponDiscount > 0}}">
+      <text class="bill-label">{{order.couponTitle}}</text>
+      <text class="bill-value bill-cut">-¥{{order.couponDiscount}}</text>
+    </view>
+    <view class="bill-row" wx:if="{{order.pointsAmount > 0}}">
+      <text class="bill-label">积分抵扣（{{order.pointsUsed}} 分）</text>
+      <text class="bill-value bill-cut">-¥{{order.pointsAmount}}</text>
+    </view>
+    <view class="bill-row" wx:if="{{order.deliveryFee > 0}}">
+      <text class="bill-label">配送费</text>
+      <text class="bill-value">¥{{order.deliveryFee}}</text>
+    </view>
+    <view class="bill-row bill-total-row">
+      <text class="bill-label">实付款</text>
+      <text class="bill-total price"><text class="price-symbol">¥</text>{{order.total}}</text>
+    </view>
+    <view class="earned" wx:if="{{order.earnedPoints > 0}}">
+      本单获得 {{order.earnedPoints}} 积分
+    </view>
+  </view>
+
+  <view class="actions">
+    <view class="btn-primary action-btn" bindtap="onReorder">再来一单</view>
+    <view class="action-back" bindtap="onViewOrders">查看全部订单</view>
+  </view>
+</view>
+
+<view class="page-body" wx:else>
+  <view class="empty">
+    <view class="empty-emoji">🧾</view>
+    <view class="empty-text">订单不存在</view>
+    <view class="empty-btn" bindtap="onViewOrders">返回订单列表</view>
+  </view>
+</view>

@@ -1,0 +1,111 @@
+<view class="page-body">
+  <view class="hero">
+    <view class="hero-name">拾光会员</view>
+    <view class="hero-points">
+      <text class="hero-points-num">{{points}}</text>
+      <text class="hero-points-label">当前积分</text>
+    </view>
+  </view>
+
+  <view class="stat-row">
+    <view class="stat-item">
+      <text class="stat-num">{{orderCount}}</text>
+      <text class="stat-label">累计订单</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-num">¥{{totalSpent}}</text>
+      <text class="stat-label">累计消费</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-num">{{favorites.length}}</text>
+      <text class="stat-label">收藏饮品</text>
+    </view>
+  </view>
+
+  <view class="card block" bindtap="onOpenShopPicker">
+    <view class="block-head">
+      <text class="block-title">常用门店</text>
+      <text class="block-more">切换 ▾</text>
+    </view>
+    <view class="shop-current">
+      <text class="shop-current-icon">📍</text>
+      <view class="shop-current-main">
+        <text class="shop-current-name">{{currentShop.name}}</text>
+        <text class="shop-current-addr">{{currentShop.address}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card block">
+    <view class="block-head">
+      <text class="block-title">我的优惠券</text>
+      <text class="block-more">{{couponBag.length}} 张</text>
+    </view>
+    <view class="empty" wx:if="{{couponBag.length === 0}}">
+      <view class="empty-emoji">🎟️</view>
+      <view class="empty-text">还没有优惠券，去下方领取</view>
+    </view>
+    <view class="coupon-row" wx:for="{{couponBag}}" wx:key="id">
+      <view class="coupon-left">
+        <text class="coupon-off">{{item.couponLabel}}</text>
+        <text class="coupon-cond">满 {{item.threshold}} 可用</text>
+      </view>
+      <view class="coupon-main">
+        <text class="coupon-title">{{item.title}}</text>
+        <text class="coupon-tip">有效期至 {{item.expire}}</text>
+      </view>
+      <text class="coupon-state {{item.used ? 'coupon-state-used' : ''}} {{item.expired ? 'coupon-state-used' : ''}}">{{item.state}}</text>
+    </view>
+  </view>
+
+  <view class="card block">
+    <view class="block-head">
+      <text class="block-title">领券中心</text>
+    </view>
+    <view class="coupon-row" wx:for="{{couponCenter}}" wx:key="id">
+      <view class="coupon-left">
+        <text class="coupon-off">{{item.couponLabel}}</text>
+        <text class="coupon-cond">满 {{item.threshold}} 可用</text>
+      </view>
+      <view class="coupon-main">
+        <text class="coupon-title">{{item.title}}</text>
+        <text class="coupon-tip">有效期至 {{item.expire}}</text>
+      </view>
+      <view class="claim-btn {{item.expired ? 'claim-btn-off' : ''}}" data-id="{{item.id}}" bindtap="onClaim">{{item.expired ? '已过期' : '领取'}}</view>
+    </view>
+  </view>
+
+  <view class="card block">
+    <view class="block-head">
+      <text class="block-title">我的收藏</text>
+      <text class="block-more">{{favorites.length}} 款</text>
+    </view>
+    <view class="empty" wx:if="{{favorites.length === 0}}">
+      <view class="empty-emoji">♡</view>
+      <view class="empty-text">点单页点击 ♥ 即可收藏</view>
+    </view>
+    <view class="fav-row" wx:for="{{favorites}}" wx:key="id">
+      <text class="fav-emoji" data-id="{{item.id}}" bindtap="onOpenDrink">{{item.emoji}}</text>
+      <view class="fav-main" data-id="{{item.id}}" bindtap="onOpenDrink">
+        <text class="fav-name">{{item.name}}</text>
+        <text class="fav-sub">{{item.subtitle}}</text>
+      </view>
+      <text class="fav-price price">¥{{item.price}}</text>
+      <view class="fav-del" data-id="{{item.id}}" catchtap="onRemoveFavorite">移除</view>
+    </view>
+  </view>
+
+  <view class="quick-row">
+    <view class="quick-btn" bindtap="onGoMenu">去点单</view>
+    <view class="quick-btn" bindtap="onGoOrders">我的订单</view>
+    <view class="quick-btn" bindtap="onGoAdmin">商家入口</view>
+  </view>
+
+  <shop-picker
+    visible="{{showShopPicker}}"
+    shops="{{shops}}"
+    current-id="{{currentShop.id}}"
+    bind:select="onSelectShop"
+    bind:close="onCloseShopPicker"
+  ></shop-picker>
+</view>

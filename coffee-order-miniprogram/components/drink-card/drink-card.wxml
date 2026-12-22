@@ -1,0 +1,22 @@
+<view class="drink card">
+  <view class="drink-thumb">{{drink.emoji}}</view>
+  <view class="drink-main">
+    <view class="drink-title-row">
+      <text class="drink-name">{{drink.name}}</text>
+      <text class="drink-tag" wx:for="{{drink.tags}}" wx:key="*this">{{item}}</text>
+      <view
+        class="drink-fav {{favorited ? 'drink-fav-on' : ''}}"
+        data-id="{{drink.id}}"
+        catchtap="onFavorite"
+      >{{favorited ? '♥' : '♡'}}</view>
+    </view>
+    <view class="drink-sub">{{drink.subtitle}}</view>
+    <view class="drink-foot">
+      <view class="drink-price price">
+        <text class="price-symbol">¥</text>{{drink.price}}
+      </view>
+      <view class="drink-origin" wx:if="{{drink.origin > drink.price}}">¥{{drink.origin}}</view>
+      <view class="drink-add" catchtap="onTap">+</view>
+    </view>
+  </view>
+</view>

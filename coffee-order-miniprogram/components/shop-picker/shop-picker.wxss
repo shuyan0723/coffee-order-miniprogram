@@ -1,0 +1,119 @@
+.mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background-color: rgba(30, 20, 16, 0.5);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  z-index: 200;
+}
+
+.panel {
+  background-color: #ffffff;
+  border-radius: 40rpx 40rpx 0 0;
+  padding: 40rpx 40rpx 60rpx;
+}
+
+.panel-head {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panel-title {
+  font-size: 38rpx;
+  font-weight: 600;
+}
+
+.panel-close {
+  font-size: 34rpx;
+  color: #9c8b80;
+  padding: 0 10rpx;
+}
+
+.panel-sub {
+  margin-top: 10rpx;
+  font-size: 25rpx;
+  color: #9c8b80;
+}
+
+.shop-list {
+  margin-top: 28rpx;
+}
+
+.shop-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 26rpx;
+  margin-bottom: 20rpx;
+  border-radius: 24rpx;
+  background-color: #f8f4f0;
+  border: 2rpx solid transparent;
+}
+
+.shop-item-active {
+  background-color: #fdf6ee;
+  border-color: #c0803b;
+}
+
+.shop-main {
+  flex: 1;
+}
+
+.shop-name-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.shop-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-right: 14rpx;
+}
+
+.shop-tag {
+  font-size: 20rpx;
+  color: #9c8b80;
+  background-color: #ece5df;
+  padding: 4rpx 14rpx;
+  border-radius: 18rpx;
+}
+
+.shop-tag-open {
+  color: #3f7d4e;
+  background-color: #e6f4ea;
+}
+
+.shop-addr {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #7d6a5e;
+}
+
+.shop-meta {
+  margin-top: 12rpx;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.shop-hours,
+.shop-distance,
+.shop-fee {
+  font-size: 22rpx;
+  color: #bdae9f;
+  margin-right: 24rpx;
+}
+
+.shop-check {
+  font-size: 40rpx;
+  color: #c0803b;
+  font-weight: 700;
+  padding-left: 20rpx;
+}
