@@ -43,11 +43,11 @@
 
 1. 在开发者工具顶部点「云开发」，创建一个环境；
 2. 复制环境 ID，填进 [config.js](config.js) 的 `cloudEnvId`；
-3. 在云开发控制台创建 8 个集合：`dishes`、`extras`、`shops`、`coupons`、`users`、`userCoupons`、`orders`、`settings`；
+3. 在云开发控制台创建 9 个集合：`dishes`、`extras`、`shops`、`coupons`、`users`、`userCoupons`、`orders`、`reviews`、`settings`；
 4. 设置权限：
 - `dishes` / `extras` / `shops`：所有用户可读；
-- `orders` / `settings` / `coupons` / `users` / `userCoupons`：所有用户不可读写（客户端只通过云函数访问）；
-5. 右键 `cloudfunctions` 下的 12 个云函数，逐个「上传并部署：云端安装依赖」；
+- `orders` / `settings` / `coupons` / `users` / `userCoupons` / `reviews`：所有用户不可读写（客户端只通过云函数访问）；
+5. 右键 `cloudfunctions` 下的 14 个云函数，逐个「上传并部署：云端安装依赖」；
 6. 用微信打开小程序，进入「我的 → 商家入口」，第一次点「初始化云数据，并把我设为管理员」；
 7. 顾客端点单页选桌号、加购物车、提交订单；
 8. 商家端「商家入口」每 3 秒刷新，会看到桌号、订单号、取餐号、商品和金额；
@@ -74,6 +74,7 @@
 | 商家订单搜索/状态/日期筛选 | ✅ | ✅ | 我的 → 商家入口 |
 | 菜单上下架 | ✅（本机） | ✅（云端） | 商家入口 → 菜单 |
 | 管理员身份/管理员设置 | 本地演示（无需身份） | ✅ | 我的 / 商家入口 → 管理员 |
+| 订单评价 | ✅ | ✅ | 订单详情 → 评价订单 |
 | 真实微信支付 | ❌ | ❌（需要商户号） | — |
 
 想切换模式，只改 `config.js` 的 `cloudEnvId`：留空是本地演示，填上环境 ID 就是云开发模式。
@@ -89,7 +90,7 @@
 | 商家入口提示“尚未初始化” | 点「初始化云数据，并把我设为管理员」；这是第一次使用时的正常步骤 |
 | 商家入口提示“不是管理员” | 当前微信的 openid 不在 `settings/admin` 里；用初始化时的管理员微信，或到云数据库里把 openid 加进去 |
 | 修改了菜单但云开发模式不生效 | 云开发模式读 `dishes` 集合；本地模式读 `utils/menu.js`，两边要同步改 |
-| `cloud.callFunction:fail` | 云函数没有全部上传，或 `config.js` 的环境 ID 填错；12 个函数都要部署 |
+| `cloud.callFunction:fail` | 云函数没有全部上传，或 `config.js` 的环境 ID 填错；14 个函数都要部署 |
 | 测试怎么跑 | 在项目上级目录执行 `node run_all_tests.js`（需要 Node.js）；测试不依赖微信开发者工具 |
 | 为什么没有真实支付 | 未接入；个人主体不能开微信支付，真实支付需要企业/个体户主体和商户号 |
 | 能直接上架吗 | 本地演示可以直接看；体验版在后台把朋友加为体验成员后可以扫码体验；要公开上架餐饮点单，需要备案、类目和食品经营许可证等资质 |
@@ -107,6 +108,8 @@
 | 商家订单 | `pages/admin/orders/index` | 订单看板、订单搜索、状态/日期筛选、每 3 秒刷新、推进/取消订单；本地模式读本机订单，云开发模式读云端订单 |
 | 菜单管理 | `pages/admin/menu/index` | 饮品上下架；本地模式存本机，云开发模式写 `dishes` |
 | 管理员设置 | `pages/admin/settings/index` | 显示当前 openid/身份，管理员可添加、移除其他管理员 |
+| 订单评价 | `pages/review/index` | 完成订单后打 1-5 星、选标签、写评价 |
+| 顾客评价 | `pages/admin/reviews/index` | 管理员查看评价列表、评价数、平均分 |
 
 底部 tabBar：点单 / 购物车 / 订单 / 我的。
 
@@ -131,7 +134,9 @@ coffee-order-miniprogram/
 │   ├── success/            # 下单成功
 │   ├── admin/orders/       # 商家订单（本地/云端）
 │   ├── admin/menu/         # 菜单上下架
-│   └── admin/settings/     # 管理员设置
+│   ├── admin/settings/     # 管理员设置
+│   ├── admin/reviews/      # 顾客评价
+│   └── review/             # 订单评价
 ├── components/
 │   ├── drink-card/         # 菜单卡片组件（含收藏按钮）
 │   └── shop-picker/        # 门店选择组件
@@ -142,8 +147,9 @@ coffee-order-miniprogram/
 │   ├── user.js             # 用户资产（积分、券包、收藏、当前门店）
 │   ├── store.js            # 购物车 / 订单 / 结算明细 / 状态流转
 │   ├── cloud.js            # 云函数调用封装
-│   └── dishState.js        # 本地演示的菜品上下架状态
-├── cloudfunctions/         # 12 个云函数 + 初始化数据（见内部 README）
+│   ├── dishState.js        # 本地演示的菜品上下架状态
+│   └── reviews.js          # 本地演示的订单评价
+├── cloudfunctions/         # 14 个云函数 + 初始化数据（见内部 README）
 └── docs/
     └── 学习路线.md          # 7 天学习路线
 ```
@@ -258,13 +264,13 @@ python ../preview_pipeline.py
 
 ## 自测
 
-项目有五套测试，共 **1408 项断言**，全部通过。另有 20 项**注入验证**断言
+项目有五套测试，共 **1525 项断言**，全部通过。另有 20 项**注入验证**断言
 （故意把已修复的 bug 还原回代码，确认测试能抓住）：
 
 | 套件 | 断言数 | 覆盖 |
 |---|---|---|
 | `test-coffee-logic.js` | 175 | 业务规则（计价 / 门店 / 券 / 积分 / 订单 / 券有效期） |
-| `test-coffee-static.js` | 987 | 工程结构、WXML 表达式、样式类名、标签闭合静态校验 |
+| `test-coffee-static.js` | 1104 | 工程结构、WXML 表达式、样式类名、标签闭合静态校验 |
 | `test-coffee-pages.js` | 111 | 页面生命周期与交互（mock 运行时） |
 | `test-coffee-scenarios.js` | 49 | 端到端业务场景（12 个场景） |
 | `test-coffee-render.js` | 86 | **模板真实渲染**（自建 WXML 渲染器） |
@@ -306,7 +312,7 @@ WXML 数据字段声明完整性、WXML 非法表达式（function / new / 箭�
 **自定义组件事件契约校验**（组件 `triggerEvent` 的载荷只能从 `event.detail` 取，
 读 `event.currentTarget.dataset` 会拿到页面元素的 dataset，静默失效）、
 `require` 路径可解析、**WXML 用到的 class 必须在 WXSS / app.wxss 里有定义**
-（缺样式会让元素以裸样式渲染）、**WXML 标签必须成对闭合**，共 **987 项断言**。
+（缺样式会让元素以裸样式渲染）、**WXML 标签必须成对闭合**，共 **1104 项断言**。
 
 ### 3. 页面级集成测试
 
@@ -440,10 +446,12 @@ node verify_injection.js
 
 - `config.js`：填写云环境 ID 后启用云开发；留空仍走本地存储演示；
 - `utils/cloud.js`：云函数调用封装；
-- `cloudfunctions/`：`initData` / `createOrder` / `listMyOrders` / `getOrder` / `listAdminOrders` / `updateOrderStatus` / `cancelOrder` / `getMyAssets` / `claimCoupon` / `login` / `manageAdmin` / `setDishAvailable`；
+- `cloudfunctions/`：`initData` / `createOrder` / `listMyOrders` / `getOrder` / `listAdminOrders` / `updateOrderStatus` / `cancelOrder` / `getMyAssets` / `claimCoupon` / `submitReview` / `listAdminReviews` / `login` / `manageAdmin` / `setDishAvailable`；
 - `pages/admin/orders/`：商家端订单页，每 3 秒轮询，可推进订单状态；本地演示模式下读取本机订单，云开发模式下读取云端订单；
 - `pages/admin/menu/`：菜单上下架，本地模式写本机覆盖状态，云开发模式写云 `dishes`；
 - `pages/admin/settings/`：管理员设置，管理员可添加/移除其他管理员；
+- `pages/review/`：完成订单后评价（1-5 星、标签、文字）；
+- `pages/admin/reviews/`：商家查看评价列表和平均分；
 - 我的页显示当前角色（本地演示/管理员/普通顾客/待初始化管理员）；
 - 商家订单页有订单看板、状态筛选、今日金额；
 - 点单页增加桌号选择，购物车下单改为调用 `createOrder`；

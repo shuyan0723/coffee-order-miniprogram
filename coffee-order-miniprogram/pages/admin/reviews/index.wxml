@@ -1,0 +1,39 @@
+<view class="reviews-page">
+  <view class="reviews-head">
+    <view>
+      <view class="reviews-title">顾客评价</view>
+      <view class="reviews-sub">完成订单后顾客可以打分和留言</view>
+    </view>
+    <view class="reviews-refresh" bindtap="onRefresh">刷新</view>
+  </view>
+
+  <view class="reviews-stats">
+    <view class="reviews-stat">
+      <view class="reviews-stat-num">{{stats.count}}</view>
+      <view class="reviews-stat-label">评价数</view>
+    </view>
+    <view class="reviews-stat">
+      <view class="reviews-stat-num">{{stats.average}}</view>
+      <view class="reviews-stat-label">平均分</view>
+    </view>
+  </view>
+
+  <view class="reviews-error" wx:if="{{error}}">{{error}}</view>
+
+  <view class="reviews-empty" wx:if="{{!error && reviews.length === 0}}">
+    <view class="reviews-empty-icon">💬</view>
+    <view class="reviews-empty-text">还没有评价</view>
+  </view>
+
+  <view class="reviews-item" wx:for="{{reviews}}" wx:key="id">
+    <view class="reviews-row">
+      <view class="reviews-order">{{item.orderNo}}{{item.tableNo ? ' · ' + item.tableNo + '号桌' : ''}}</view>
+      <view class="reviews-stars">{{item.starsText}}</view>
+    </view>
+    <view class="reviews-meta">{{item.dateText}} · {{item.shopName}}</view>
+    <view class="reviews-tags" wx:if="{{item.tags.length > 0}}">
+      <text class="reviews-tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+    </view>
+    <view class="reviews-content" wx:if="{{item.content}}">{{item.content}}</view>
+  </view>
+</view>

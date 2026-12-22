@@ -4,7 +4,7 @@ cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 const db = cloud.database()
 const seed = require('./data')
 
-const COLLECTIONS = ['dishes', 'extras', 'shops', 'coupons', 'users', 'userCoupons', 'orders', 'settings']
+const COLLECTIONS = ['dishes', 'extras', 'shops', 'coupons', 'users', 'userCoupons', 'orders', 'reviews', 'settings']
 
 async function ensureCollections() {
   if (typeof db.createCollection !== 'function') {

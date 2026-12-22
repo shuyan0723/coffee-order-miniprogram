@@ -8,7 +8,9 @@
     "pages/success/success",
     "pages/admin/orders/index",
     "pages/admin/menu/index",
-    "pages/admin/settings/index"
+    "pages/admin/settings/index",
+    "pages/admin/reviews/index",
+    "pages/review/index"
   ],
   "window": {
     "backgroundTextStyle": "light",

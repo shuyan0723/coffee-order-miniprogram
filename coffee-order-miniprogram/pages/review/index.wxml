@@ -1,0 +1,43 @@
+<view class="review-page">
+  <view class="review-head">
+    <view class="review-title">订单评价</view>
+    <view class="review-sub">给这单打个分，帮助商家做得更好</view>
+  </view>
+
+  <view class="review-error" wx:if="{{error}}">{{error}}</view>
+
+  <block wx:if="{{!error && order}}">
+    <view class="review-card">
+      <view class="review-order">订单 {{order.id}}{{order.tableNo ? ' · ' + order.tableNo + '号桌' : ''}}</view>
+      <view class="review-label">这单怎么样？</view>
+      <view class="review-stars">
+        <view
+          class="review-star {{item <= rating ? 'review-star-on' : ''}}"
+          wx:for="{{ratings}}"
+          wx:key="*this"
+          data-rating="{{item}}"
+          bindtap="onPickRating"
+        >{{item <= rating ? '★' : '☆'}}</view>
+      </view>
+      <view class="review-label">选几个标签</view>
+      <view class="review-tags">
+        <view
+          class="review-tag {{selectedTags[item] ? 'review-tag-active' : ''}}"
+          wx:for="{{tagOptions}}"
+          wx:key="*this"
+          data-tag="{{item}}"
+          bindtap="onToggleTag"
+        >{{item}}</view>
+      </view>
+      <view class="review-label">说说感受</view>
+      <textarea
+        class="review-textarea"
+        placeholder="说说口味、包装、出餐速度..."
+        value="{{content}}"
+        maxlength="200"
+        bindinput="onContentInput"
+      ></textarea>
+      <view class="review-submit" bindtap="onSubmit">{{submitting ? '提交中…' : '提交评价'}}</view>
+    </view>
+  </block>
+</view>

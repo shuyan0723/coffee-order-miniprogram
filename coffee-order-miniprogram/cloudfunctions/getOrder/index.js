@@ -21,7 +21,14 @@ exports.main = async (event) => {
     if (order.openid !== OPENID) {
       return { ok: false, code: 'NO_PERMISSION', message: '无权查看该订单' }
     }
-    return { ok: true, data: order }
+    let review = null
+    try {
+      const reviewRes = await db.collection('reviews').doc(String(order._id)).get()
+      review = reviewRes.data || null
+    } catch (e) {
+      review = null
+    }
+    return { ok: true, data: Object.assign({}, order, { review: review }) }
   } catch (e) {
     return { ok: false, code: 'ORDER_NOT_FOUND', message: '订单不存在' }
   }

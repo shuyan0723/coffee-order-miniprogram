@@ -7,6 +7,7 @@
     <view class="admin-tools">
       <view class="admin-refresh" bindtap="onRefresh">刷新</view>
       <view class="admin-refresh" bindtap="onGoMenu">菜单</view>
+      <view class="admin-refresh" bindtap="onGoReviews">评价</view>
       <view class="admin-refresh" wx:if="{{cloudEnabled}}" bindtap="onGoSettings">管理员</view>
     </view>
   </view>

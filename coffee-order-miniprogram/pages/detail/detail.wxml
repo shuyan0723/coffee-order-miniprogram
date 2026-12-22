@@ -101,8 +101,18 @@
     </view>
   </view>
 
+  <view class="card block" wx:if="{{review}}">
+    <view class="block-title">我的评价</view>
+    <view class="review-stars-text">{{review.starsText}}</view>
+    <view class="review-tags" wx:if="{{review.tags.length > 0}}">
+      <text class="review-tag" wx:for="{{review.tags}}" wx:key="*this">{{item}}</text>
+    </view>
+    <view class="review-content" wx:if="{{review.content}}">{{review.content}}</view>
+  </view>
+
   <view class="actions">
     <view class="action-cancel" wx:if="{{canCancel}}" bindtap="onCancel">取消订单</view>
+    <view class="action-review" wx:if="{{canReview}}" bindtap="onGoReview">评价订单</view>
     <view class="btn-primary action-btn" bindtap="onReorder">再来一单</view>
     <view class="action-back" bindtap="onViewOrders">查看全部订单</view>
   </view>

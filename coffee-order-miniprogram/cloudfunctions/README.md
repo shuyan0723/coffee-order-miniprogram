@@ -28,6 +28,7 @@ module.exports = {
 - `users`
 - `userCoupons`
 - `orders`
+- `reviews`
 - `settings`
 
 权限建议：
@@ -35,7 +36,7 @@ module.exports = {
 | 集合 | 权限 |
 |---|---|
 | `dishes` / `extras` / `shops` | 所有用户可读（点单页要读菜单） |
-| `orders` / `settings` / `coupons` / `users` / `userCoupons` | 所有用户不可读写（客户端只通过云函数访问） |
+| `orders` / `settings` / `coupons` / `users` / `userCoupons` / `reviews` | 所有用户不可读写（客户端只通过云函数访问） |
 
 `initData` 会尝试自动建集合；如果当前环境不支持自动建，请先按上表手动建好。
 
@@ -55,6 +56,8 @@ module.exports = {
 - `cancelOrder`
 - `getMyAssets`
 - `claimCoupon`
+- `submitReview`
+- `listAdminReviews`
 
 `project.config.json` 里已经配置了：
 
@@ -75,7 +78,7 @@ module.exports = {
 6. 商家入口顶部点「管理员」进入管理员设置，可以复制自己的 openid、添加或移除其他管理员；
 7. 商家入口顶部点「菜单」可以上下架饮品；非管理员看不到商家入口。
 
-> 如果环境是升级上来的，缺少 `coupons` / `users` / `userCoupons` 集合或优惠券数据，管理员可以在「管理员设置」里点「重新写入初始数据」，或重新调用一次 `initData`。
+> 如果环境是升级上来的，缺少 `coupons` / `users` / `userCoupons` / `reviews` 集合或优惠券数据，管理员可以在「管理员设置」里点「重新写入初始数据」，或重新调用一次 `initData`。
 
 > 初始化只应在自己的环境里做。一旦 `settings/admin` 写入了管理员，其他微信号再点初始化会被拒绝。
 
@@ -103,6 +106,8 @@ module.exports = {
 | `cancelOrder` | 顾客取消待接单订单，管理员取消待接单/制作中订单 |
 | `getMyAssets` | 返回当前用户的积分、券包和优惠券目录 |
 | `claimCoupon` | 领取优惠券到券包（同一张券不能重复领） |
+| `submitReview` | 顾客提交评价（只能评价自己的、已完成的订单，一单一评） |
+| `listAdminReviews` | 管理员查看全部评价（校验管理员） |
 
 ## 7. 当前云开发版的范围
 
@@ -117,6 +122,7 @@ module.exports = {
 - 商家订单看板、状态/日期筛选、订单搜索、今日金额；
 - 取消订单：顾客可取消待接单订单，管理员可取消待接单/制作中订单；
 - 菜单上下架（售罄后顾客端隐藏，云端下单也会拒绝）。
+- 完成订单后顾客可评价（1-5 星、标签、文字），管理员可查看评价和平均分。
 
 注意：点单页的菜单从云 `dishes` 读取，但加料和门店目前仍用本地的 `utils/menu.js`、`utils/shops.js`；如果改了加料价格或门店配送费，要同步更新云 `extras` / `shops` 集合，否则展示价和服务端算价会不一致。
 

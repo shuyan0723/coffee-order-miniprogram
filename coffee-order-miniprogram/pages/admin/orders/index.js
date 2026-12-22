@@ -214,6 +214,10 @@ Page({
     wx.navigateTo({ url: '/pages/admin/settings/index' })
   },
 
+  onGoReviews() {
+    wx.navigateTo({ url: '/pages/admin/reviews/index' })
+  },
+
   onSearchInput(event) {
     this.setData({ keyword: event.detail.value || '' }, () => {
       this.applyFilter()

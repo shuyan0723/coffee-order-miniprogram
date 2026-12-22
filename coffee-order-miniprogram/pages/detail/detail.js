@@ -1,7 +1,23 @@
 const store = require('../../utils/store')
 const cloud = require('../../utils/cloud')
+const reviews = require('../../utils/reviews')
 
 const CLOUD_FLOW = ['待接单', '制作中', '待取餐', '已完成']
+
+function starsText(rating) {
+  let text = ''
+  for (let i = 1; i <= 5; i += 1) {
+    text += i <= (Number(rating) || 0) ? '★' : '☆'
+  }
+  return text
+}
+
+function withStars(review) {
+  if (!review) {
+    return null
+  }
+  return Object.assign({}, review, { starsText: starsText(review.rating) })
+}
 
 Page({
   data: {
@@ -10,6 +26,8 @@ Page({
     flow: store.ORDER_FLOW,
     canAdvance: false,
     canCancel: false,
+    canReview: false,
+    review: null,
     cloudEnabled: false
   },
 
@@ -74,7 +92,9 @@ Page({
           order: item,
           statusIndex: statusIndex,
           canAdvance: false,
-          canCancel: item.status === '待接单'
+          canCancel: item.status === '待接单',
+          review: withStars(item.review),
+          canReview: item.status === '已完成' && !item.review
         })
       }).catch(() => {
         this.setData({ order: null })
@@ -89,12 +109,23 @@ Page({
       return
     }
     const statusIndex = store.ORDER_FLOW.indexOf(order.status)
+    const review = reviews.getReview(order.id)
     this.setData({
       order,
       statusIndex,
       canAdvance: statusIndex > -1 && statusIndex < store.ORDER_FLOW.length - 1,
-      canCancel: order.status === '制作中'
+      canCancel: order.status === '制作中',
+      review: withStars(review),
+      canReview: order.status === '已完成' && !review
     })
+  },
+
+  onGoReview() {
+    const order = this.data.order
+    if (!order) {
+      return
+    }
+    wx.navigateTo({ url: '/pages/review/index?orderId=' + order.id })
   },
 
   onCancel() {
