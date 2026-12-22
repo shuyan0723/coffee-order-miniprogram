@@ -9,6 +9,7 @@ Page({
     statusIndex: -1,
     flow: store.ORDER_FLOW,
     canAdvance: false,
+    canCancel: false,
     cloudEnabled: false
   },
 
@@ -72,7 +73,8 @@ Page({
         this.setData({
           order: item,
           statusIndex: statusIndex,
-          canAdvance: false
+          canAdvance: false,
+          canCancel: item.status === '待接单'
         })
       }).catch(() => {
         this.setData({ order: null })
@@ -90,7 +92,44 @@ Page({
     this.setData({
       order,
       statusIndex,
-      canAdvance: statusIndex > -1 && statusIndex < store.ORDER_FLOW.length - 1
+      canAdvance: statusIndex > -1 && statusIndex < store.ORDER_FLOW.length - 1,
+      canCancel: order.status === '制作中'
+    })
+  },
+
+  onCancel() {
+    const order = this.data.order
+    if (!order) {
+      return
+    }
+    wx.showModal({
+      title: '取消订单',
+      content: '确定要取消这个订单吗？',
+      success: (res) => {
+        if (!res.confirm) {
+          return
+        }
+        if (this.data.cloudEnabled) {
+          cloud.call('cancelOrder', { orderId: order.id }).then(() => {
+            this.loadOrder(order.id)
+            wx.showToast({ title: '订单已取消', icon: 'none' })
+          }).catch((err) => {
+            wx.showToast({
+              title: (err && err.message) || '取消失败',
+              icon: 'none',
+              duration: 2000
+            })
+          })
+          return
+        }
+        const updated = store.cancelOrder(order.id)
+        if (updated) {
+          this.loadOrder(order.id)
+          wx.showToast({ title: '订单已取消', icon: 'none' })
+        } else {
+          wx.showToast({ title: '当前状态不能取消', icon: 'none' })
+        }
+      }
     })
   },
 

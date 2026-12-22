@@ -29,12 +29,19 @@ Page({
     flow: FLOW,
     cloudEnabled: false,
     filter: 'all',
+    keyword: '',
+    dateFilter: 'all',
+    dateFilters: [
+      { id: 'all', name: '全部日期' },
+      { id: 'today', name: '今天' }
+    ],
     filters: [
       { id: 'all', name: '全部' },
       { id: '待接单', name: '待接单' },
       { id: '制作中', name: '制作中' },
       { id: '待取餐', name: '待取餐' },
-      { id: '已完成', name: '已完成' }
+      { id: '已完成', name: '已完成' },
+      { id: '已取消', name: '已取消' }
     ],
     stats: {
       total: 0,
@@ -88,7 +95,8 @@ Page({
         status: order.status,
         createdAt: order.createdAt,
         timeline: order.timeline || [],
-        nextStatus: nextStatus(order.status)
+        nextStatus: nextStatus(order.status),
+        canCancel: order.status === '制作中'
       }))
       this.allOrders = orders
       this.setData({
@@ -115,7 +123,8 @@ Page({
         status: order.status,
         createdAt: order.createdAt,
         timeline: order.timeline || [],
-        nextStatus: nextStatus(order.status)
+        nextStatus: nextStatus(order.status),
+        canCancel: order.status === '待接单' || order.status === '制作中'
       }))
 
       const newestNo = orders.length ? orders[0].orderNo : ''
@@ -161,17 +170,29 @@ Page({
       if (order.status === '制作中') stats.making += 1
       if (order.status === '待取餐') stats.ready += 1
       if (order.status === '已完成') stats.done += 1
-      if (order.createdAt && String(order.createdAt).indexOf(today) === 0) {
+      if (order.status !== '已取消' && order.createdAt && String(order.createdAt).indexOf(today) === 0) {
         stats.todayRevenue += Number(order.total) || 0
       }
     })
 
     const filter = this.data.filter
-    const orders = filter === 'all'
-      ? all
-      : all.filter(function (order) {
-        return order.status === filter
-      })
+    const keyword = (this.data.keyword || '').trim().toLowerCase()
+    const dateFilter = this.data.dateFilter
+    const orders = all.filter(function (order) {
+      if (filter !== 'all' && order.status !== filter) {
+        return false
+      }
+      if (dateFilter === 'today' && (!order.createdAt || String(order.createdAt).indexOf(today) !== 0)) {
+        return false
+      }
+      if (keyword) {
+        const text = [order.orderNo, order.tableNo, order.pickupCode].join(' ').toLowerCase()
+        if (text.indexOf(keyword) === -1) {
+          return false
+        }
+      }
+      return true
+    })
     this.setData({ orders: orders, stats: stats })
   },
 
@@ -191,6 +212,22 @@ Page({
 
   onGoSettings() {
     wx.navigateTo({ url: '/pages/admin/settings/index' })
+  },
+
+  onSearchInput(event) {
+    this.setData({ keyword: event.detail.value || '' }, () => {
+      this.applyFilter()
+    })
+  },
+
+  onSelectDate(event) {
+    const id = event.currentTarget.dataset.id
+    if (!id) {
+      return
+    }
+    this.setData({ dateFilter: id }, () => {
+      this.applyFilter()
+    })
   },
 
   onInitData() {
@@ -250,6 +287,42 @@ Page({
       this._updating = false
       wx.showToast({
         title: (err && err.message) || '更新失败',
+        icon: 'none',
+        duration: 2000
+      })
+    })
+  },
+
+  onCancelOrder(event) {
+    const id = event.currentTarget.dataset.id
+    if (!id) {
+      return
+    }
+    if (this._updating) {
+      return
+    }
+    if (!cloud.isEnabled()) {
+      const updated = store.cancelOrder(id)
+      if (updated) {
+        this.load(true)
+        wx.showToast({ title: '订单已取消', icon: 'none' })
+      } else {
+        wx.showToast({ title: '当前状态不能取消', icon: 'none' })
+      }
+      return
+    }
+    this._updating = true
+    wx.showLoading({ title: '取消中', mask: true })
+    cloud.call('cancelOrder', { orderId: id }).then(() => {
+      wx.hideLoading()
+      this._updating = false
+      this.load(true)
+      wx.showToast({ title: '订单已取消', icon: 'none' })
+    }).catch((err) => {
+      wx.hideLoading()
+      this._updating = false
+      wx.showToast({
+        title: (err && err.message) || '取消失败',
         icon: 'none',
         duration: 2000
       })

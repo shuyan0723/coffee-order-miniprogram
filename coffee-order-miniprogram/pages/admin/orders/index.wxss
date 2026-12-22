@@ -216,3 +216,22 @@ page {
   background-color: #6f4e37;
   color: #ffffff;
 }
+
+.admin-search-row {
+  margin-bottom: 16rpx;
+}
+
+.admin-search {
+  height: 72rpx;
+  padding: 0 24rpx;
+  border-radius: 999rpx;
+  background-color: #ffffff;
+  color: #2c211c;
+  font-size: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(111, 78, 55, 0.06);
+}
+
+.admin-btn-cancel {
+  background-color: #fff4f0;
+  color: #9b4a32;
+}

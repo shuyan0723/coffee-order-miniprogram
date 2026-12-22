@@ -308,6 +308,28 @@ function advanceOrder(orderId) {
 }
 
 /**
+ * 取消订单：本地演示模式下，制作中的订单可以取消。
+ * 已完成、已取消、待取餐的订单不能取消。
+ */
+function cancelOrder(orderId) {
+  const orders = getOrders()
+  const order = orders.find(function (item) {
+    return item.id === orderId
+  })
+  if (!order) {
+    return null
+  }
+  if (order.status !== '制作中') {
+    return null
+  }
+  order.status = '已取消'
+  order.timeline = order.timeline || []
+  order.timeline.push({ status: '已取消', at: formatTime(new Date()) })
+  saveOrders(orders)
+  return order
+}
+
+/**
  * 再来一单：把历史订单的条目按原规格重新加入购物车。
  * @param {string} orderId 订单号
  * @returns {number} 实际加入的条目数
@@ -397,6 +419,7 @@ module.exports = {
   calcSettlement,
   createOrder,
   advanceOrder,
+  cancelOrder,
   reorderItems,
   reorder,
   calcPrice,

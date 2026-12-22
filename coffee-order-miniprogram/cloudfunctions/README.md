@@ -49,6 +49,7 @@ module.exports = {
 - `updateOrderStatus`
 - `manageAdmin`
 - `setDishAvailable`
+- `cancelOrder`
 
 `project.config.json` 里已经配置了：
 
@@ -92,6 +93,7 @@ module.exports = {
 | `updateOrderStatus` | 商家推进订单状态并写时间线（校验状态流转） |
 | `manageAdmin` | 管理员列表、添加管理员、移除管理员（校验管理员） |
 | `setDishAvailable` | 管理员上下架菜品（校验管理员） |
+| `cancelOrder` | 顾客取消待接单订单，管理员取消待接单/制作中订单 |
 
 ## 7. 当前云开发版的范围
 
@@ -102,7 +104,8 @@ module.exports = {
 - 服务端算价、订单号、取餐号、状态时间线；
 - 顾客端和商家端跨设备同步；
 - 管理员 openid 白名单、我的页角色显示、管理员设置（添加/移除管理员）；
-- 商家订单看板、状态筛选、今日金额；
+- 商家订单看板、状态/日期筛选、订单搜索、今日金额；
+- 取消订单：顾客可取消待接单订单，管理员可取消待接单/制作中订单；
 - 菜单上下架（售罄后顾客端隐藏，云端下单也会拒绝）。
 
 注意：点单页的菜单从云 `dishes` 读取，但加料和门店目前仍用本地的 `utils/menu.js`、`utils/shops.js`；如果改了加料价格或门店配送费，要同步更新云 `extras` / `shops` 集合，否则展示价和服务端算价会不一致。

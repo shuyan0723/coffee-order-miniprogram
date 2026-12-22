@@ -102,6 +102,7 @@
   </view>
 
   <view class="actions">
+    <view class="action-cancel" wx:if="{{canCancel}}" bindtap="onCancel">取消订单</view>
     <view class="btn-primary action-btn" bindtap="onReorder">再来一单</view>
     <view class="action-back" bindtap="onViewOrders">查看全部订单</view>
   </view>
