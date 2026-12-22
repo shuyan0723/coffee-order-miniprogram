@@ -234,5 +234,54 @@ module.exports = {
       "openHours": "09:00 - 22:30",
       "business": "营业中"
     }
+  ],
+  "coupons": [
+    {
+      "id": "c_newcomer",
+      "title": "新客立减券",
+      "type": "cash",
+      "value": 10,
+      "threshold": 30,
+      "scope": "all",
+      "expire": "2026-12-31"
+    },
+    {
+      "id": "c_85_off",
+      "title": "全场 8.5 折券",
+      "type": "discount",
+      "rate": 0.85,
+      "threshold": 0,
+      "scope": "all",
+      "expire": "2026-12-31"
+    },
+    {
+      "id": "c_sweet_20",
+      "title": "甜品系满 60 减 20",
+      "type": "cash",
+      "value": 20,
+      "threshold": 60,
+      "scope": "category",
+      "category": "sweet",
+      "expire": "2026-12-31"
+    },
+    {
+      "id": "c_special_15",
+      "title": "特调满 50 减 15",
+      "type": "cash",
+      "value": 15,
+      "threshold": 50,
+      "scope": "category",
+      "category": "special",
+      "expire": "2026-12-31"
+    },
+    {
+      "id": "c_big_50",
+      "title": "大额满 150 减 50",
+      "type": "cash",
+      "value": 50,
+      "threshold": 150,
+      "scope": "all",
+      "expire": "2026-12-31"
+    }
   ]
 }

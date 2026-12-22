@@ -39,6 +39,82 @@ function genPickupCode(seed) {
   return l1 + l2 + n
 }
 
+function todayText() {
+  const date = new Date()
+  const pad = function (n) {
+    return n < 10 ? '0' + n : '' + n
+  }
+  return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate())
+}
+
+function isExpired(coupon) {
+  if (!coupon || !coupon.expire) {
+    return false
+  }
+  return String(coupon.expire) < todayText()
+}
+
+function isUsable(coupon, subtotal, items) {
+  if (!coupon) {
+    return false
+  }
+  if (isExpired(coupon)) {
+    return false
+  }
+  if (subtotal < (Number(coupon.threshold) || 0)) {
+    return false
+  }
+  if (coupon.scope === 'category') {
+    if (!Array.isArray(items) || !items.length) {
+      return false
+    }
+    const matched = items.some(function (item) {
+      return item.category === coupon.category
+    })
+    if (!matched) {
+      return false
+    }
+  }
+  return true
+}
+
+function couponDiscount(coupon, subtotal, items) {
+  if (!isUsable(coupon, subtotal, items)) {
+    return 0
+  }
+  if (coupon.type === 'cash') {
+    return Math.min(Number(coupon.value) || 0, subtotal)
+  }
+  if (coupon.type === 'discount') {
+    const rate = Number(coupon.rate) || 1
+    return Math.round(subtotal * (1 - rate) * 100) / 100
+  }
+  return 0
+}
+
+function bestCoupon(coupons, subtotal, items) {
+  let best = null
+  let bestAmount = 0
+  ;(coupons || []).forEach(function (coupon) {
+    const amount = couponDiscount(coupon, subtotal, items)
+    if (amount > bestAmount) {
+      best = coupon
+      bestAmount = amount
+    }
+  })
+  return best
+}
+
+function pointsRedeem(userPoints, subtotal) {
+  const points = Math.floor((Number(userPoints) || 0) / 100)
+  if (points <= 0 || subtotal <= 0) {
+    return { points: 0, amount: 0 }
+  }
+  const maxAmount = Math.floor(subtotal * 0.5)
+  const amount = Math.min(points, maxAmount)
+  return { points: amount * 100, amount: amount }
+}
+
 function normalizeExtraId(extra) {
   return typeof extra === 'string' ? extra : (extra && extra.id)
 }
@@ -185,7 +261,72 @@ exports.main = async (event) => {
   if (pickupType === 'delivery' && subtotal < 99) {
     deliveryFee = Number(shop.deliveryFee) || 0
   }
-  const total = subtotal + deliveryFee
+
+  let couponCatalog = []
+  try {
+    const couponRes = await db.collection('coupons').get()
+    couponCatalog = couponRes.data || []
+  } catch (e) {
+    couponCatalog = []
+  }
+  const couponMap = {}
+  couponCatalog.forEach(function (coupon) {
+    couponMap[coupon.id || coupon._id] = Object.assign({}, coupon, { id: coupon.id || coupon._id })
+  })
+
+  let ownedRecords = []
+  try {
+    const ownedRes = await db.collection('userCoupons')
+      .where({ openid: OPENID })
+      .limit(100)
+      .get()
+    ownedRecords = ownedRes.data || []
+  } catch (e) {
+    ownedRecords = []
+  }
+  const ownedCouponIds = {}
+  ownedRecords.forEach(function (record) {
+    if (!record.used) {
+      ownedCouponIds[record.couponId] = true
+    }
+  })
+  const ownedCoupons = Object.keys(ownedCouponIds).map(function (id) {
+    return couponMap[id]
+  }).filter(Boolean)
+
+  const requestedCoupon = event.couponId === 'none' ? 'none' : String(event.couponId || '')
+  let selectedCoupon = null
+  if (requestedCoupon && requestedCoupon !== 'none') {
+    const preferred = couponMap[requestedCoupon]
+    if (!preferred || !ownedCouponIds[requestedCoupon] || !isUsable(preferred, subtotal, orderItems)) {
+      return bad('COUPON_NOT_USABLE', '这张优惠券本单不可用')
+    }
+    selectedCoupon = preferred
+  } else if (requestedCoupon !== 'none') {
+    selectedCoupon = bestCoupon(ownedCoupons, subtotal, orderItems)
+  }
+
+  const couponDiscountValue = selectedCoupon
+    ? couponDiscount(selectedCoupon, subtotal, orderItems)
+    : 0
+  const afterCoupon = Math.max(0, subtotal - couponDiscountValue)
+
+  let userPoints = 0
+  try {
+    const userRes = await db.collection('users').doc(OPENID).get()
+    userPoints = Number(userRes.data.points) || 0
+  } catch (e) {
+    userPoints = 0
+  }
+  let pointsUsed = 0
+  let pointsAmount = 0
+  if (event.usePoints === true) {
+    const redeem = pointsRedeem(userPoints, afterCoupon)
+    pointsUsed = redeem.points
+    pointsAmount = redeem.amount
+  }
+  const total = Math.max(0, afterCoupon - pointsAmount + deliveryFee)
+  const earnedPoints = Math.max(0, Math.floor(total))
 
   const now = formatTime(new Date())
   const orderNo = 'SG' + Date.now() + String(Math.floor(Math.random() * 900) + 100)
@@ -202,6 +343,12 @@ exports.main = async (event) => {
     subtotal,
     count,
     deliveryFee,
+    couponId: selectedCoupon ? selectedCoupon.id : '',
+    couponTitle: selectedCoupon ? selectedCoupon.title : '',
+    couponDiscount: couponDiscountValue,
+    pointsUsed: pointsUsed,
+    pointsAmount: pointsAmount,
+    earnedPoints: earnedPoints,
     total,
     status: FLOW_FIRST,
     pickupCode: genPickupCode(orderNo),
@@ -213,6 +360,28 @@ exports.main = async (event) => {
 
   try {
     const addRes = await db.collection('orders').add({ data: order })
+
+    if (selectedCoupon) {
+      try {
+        await db.collection('userCoupons').doc(OPENID + '_' + selectedCoupon.id).update({
+          data: { used: true, usedAt: Date.now() }
+        })
+      } catch (e) {
+        console.error('consume coupon failed', e)
+      }
+    }
+
+    if (pointsUsed > 0 || earnedPoints > 0) {
+      const nextPoints = Math.max(0, userPoints - pointsUsed) + earnedPoints
+      try {
+        await db.collection('users').doc(OPENID).set({
+          data: { openid: OPENID, points: nextPoints, updatedAt: Date.now() }
+        })
+      } catch (e) {
+        console.error('update points failed', e)
+      }
+    }
+
     return {
       ok: true,
       data: {
@@ -220,7 +389,10 @@ exports.main = async (event) => {
         orderNo: order.orderNo,
         pickupCode: order.pickupCode,
         total: order.total,
-        status: order.status
+        status: order.status,
+        couponDiscount: order.couponDiscount,
+        pointsAmount: order.pointsAmount,
+        earnedPoints: order.earnedPoints
       }
     }
   } catch (e) {

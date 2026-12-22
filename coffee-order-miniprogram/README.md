@@ -31,7 +31,7 @@
 
 1. **点单页**：选桌号、切换门店、搜索、收藏筛选、分类筛选；点饮品卡片右下角的「+」；
 2. **规格弹层**：选杯型、温度、甜度、加料，价格会实时变化；点「加入购物车」；
-3. **购物车**：改数量、删除；点「去结算」，选优惠券、积分抵扣、取餐方式、取餐时间、备注（优惠券和积分只有本地模式有）；
+3. **购物车**：改数量、删除；点「去结算」，选优惠券、积分抵扣、取餐方式、取餐时间、备注（云开发模式由服务端校验/结算）；
 4. **提交订单**：进入下单成功页，看到取餐号；在「订单」里看列表、筛选、进入详情；
 5. **订单详情**：本地模式可以点「模拟推进到下一状态」，看时间线变化；制作中的订单可以点「取消订单」；
 6. **我的**：看积分、券包、收藏；可以领券、切换门店；
@@ -43,11 +43,11 @@
 
 1. 在开发者工具顶部点「云开发」，创建一个环境；
 2. 复制环境 ID，填进 [config.js](config.js) 的 `cloudEnvId`；
-3. 在云开发控制台创建 5 个集合：`dishes`、`extras`、`shops`、`orders`、`settings`；
+3. 在云开发控制台创建 8 个集合：`dishes`、`extras`、`shops`、`coupons`、`users`、`userCoupons`、`orders`、`settings`；
 4. 设置权限：
-   - `dishes` / `extras` / `shops`：所有用户可读；
-   - `orders` / `settings`：所有用户不可读写（客户端只通过云函数访问）；
-5. 右键 `cloudfunctions` 下的 10 个云函数，逐个「上传并部署：云端安装依赖」；
+- `dishes` / `extras` / `shops`：所有用户可读；
+- `orders` / `settings` / `coupons` / `users` / `userCoupons`：所有用户不可读写（客户端只通过云函数访问）；
+5. 右键 `cloudfunctions` 下的 12 个云函数，逐个「上传并部署：云端安装依赖」；
 6. 用微信打开小程序，进入「我的 → 商家入口」，第一次点「初始化云数据，并把我设为管理员」；
 7. 顾客端点单页选桌号、加购物车、提交订单；
 8. 商家端「商家入口」每 3 秒刷新，会看到桌号、订单号、取餐号、商品和金额；
@@ -65,7 +65,7 @@
 | 点单、搜索、收藏、分类 | ✅ | ✅ | 点单页 |
 | 杯型/温度/甜度/加料 | ✅ | ✅ | 规格弹层 |
 | 购物车、数量、备注 | ✅ | ✅ | 购物车 |
-| 优惠券、积分 | ✅ | ❌（暂未接服务端） | 购物车结算弹层 |
+| 优惠券、积分 | ✅ | ✅（服务端校验/结算） | 购物车结算弹层、我的 |
 | 桌号 | ✅ | ✅ | 点单页 / 结算弹层 |
 | 取餐号、订单时间线 | ✅ | ✅ | 成功页、订单详情 |
 | 取消订单 | ✅（制作中可取消） | ✅（待接单可取消，管理员可取消更多状态） | 订单详情 |
@@ -89,7 +89,7 @@
 | 商家入口提示“尚未初始化” | 点「初始化云数据，并把我设为管理员」；这是第一次使用时的正常步骤 |
 | 商家入口提示“不是管理员” | 当前微信的 openid 不在 `settings/admin` 里；用初始化时的管理员微信，或到云数据库里把 openid 加进去 |
 | 修改了菜单但云开发模式不生效 | 云开发模式读 `dishes` 集合；本地模式读 `utils/menu.js`，两边要同步改 |
-| `cloud.callFunction:fail` | 云函数没有全部上传，或 `config.js` 的环境 ID 填错；10 个函数都要部署 |
+| `cloud.callFunction:fail` | 云函数没有全部上传，或 `config.js` 的环境 ID 填错；12 个函数都要部署 |
 | 测试怎么跑 | 在项目上级目录执行 `node run_all_tests.js`（需要 Node.js）；测试不依赖微信开发者工具 |
 | 为什么没有真实支付 | 未接入；个人主体不能开微信支付，真实支付需要企业/个体户主体和商户号 |
 | 能直接上架吗 | 本地演示可以直接看；体验版在后台把朋友加为体验成员后可以扫码体验；要公开上架餐饮点单，需要备案、类目和食品经营许可证等资质 |
@@ -143,7 +143,7 @@ coffee-order-miniprogram/
 │   ├── store.js            # 购物车 / 订单 / 结算明细 / 状态流转
 │   ├── cloud.js            # 云函数调用封装
 │   └── dishState.js        # 本地演示的菜品上下架状态
-├── cloudfunctions/         # 10 个云函数 + 初始化数据（见内部 README）
+├── cloudfunctions/         # 12 个云函数 + 初始化数据（见内部 README）
 └── docs/
     └── 学习路线.md          # 7 天学习路线
 ```
@@ -201,7 +201,7 @@ coffee-order-miniprogram/
 - `coffee_user` — 用户资产（积分 / 券包 / 收藏 / 当前门店）
 - `coffee_table_no` — 当前桌号（本地/云开发模式都用）
 
-**云开发模式**下，菜单在 `dishes` / `extras` / `shops` 集合，订单在 `orders` 集合，管理员在 `settings/admin`；本地存储只保留购物车和少量演示状态。
+**云开发模式**下，菜单在 `dishes` / `extras` / `shops` 集合，优惠券在 `coupons` / `userCoupons`，积分在 `users`，订单在 `orders`，管理员在 `settings/admin`；本地存储只保留购物车和少量演示状态。
 
 ## 在微信开发者工具中运行
 
@@ -440,7 +440,7 @@ node verify_injection.js
 
 - `config.js`：填写云环境 ID 后启用云开发；留空仍走本地存储演示；
 - `utils/cloud.js`：云函数调用封装；
-- `cloudfunctions/`：`initData` / `createOrder` / `listMyOrders` / `getOrder` / `listAdminOrders` / `updateOrderStatus` / `cancelOrder` / `login` / `manageAdmin` / `setDishAvailable`；
+- `cloudfunctions/`：`initData` / `createOrder` / `listMyOrders` / `getOrder` / `listAdminOrders` / `updateOrderStatus` / `cancelOrder` / `getMyAssets` / `claimCoupon` / `login` / `manageAdmin` / `setDishAvailable`；
 - `pages/admin/orders/`：商家端订单页，每 3 秒轮询，可推进订单状态；本地演示模式下读取本机订单，云开发模式下读取云端订单；
 - `pages/admin/menu/`：菜单上下架，本地模式写本机覆盖状态，云开发模式写云 `dishes`；
 - `pages/admin/settings/`：管理员设置，管理员可添加/移除其他管理员；
@@ -448,7 +448,7 @@ node verify_injection.js
 - 商家订单页有订单看板、状态筛选、今日金额；
 - 点单页增加桌号选择，购物车下单改为调用 `createOrder`；
 - 顾客订单列表、订单详情、下单成功页在云开发模式下从云端读取数据；
-- 云开发模式暂不启用优惠券和积分，金额由云函数按 `dishes` / `extras` / `shops` 重新计算；
+- 云开发模式的优惠券、积分、配送费和总价都由云函数按 `dishes` / `extras` / `shops` / `coupons` 重新计算；
 - 本地演示模式不需要云环境，也能在「我的 → 商家入口」演示接单和推进状态。
 
 部署步骤、集合权限、初始化管理员和测试方法见 [`cloudfunctions/README.md`](cloudfunctions/README.md)。

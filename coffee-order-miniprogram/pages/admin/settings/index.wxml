@@ -38,6 +38,12 @@
         </view>
         <view class="settings-hint">让对方打开「管理员设置」复制自己的 openid，再粘贴到这里。</view>
       </view>
+
+      <view class="settings-card">
+        <view class="settings-label">基础数据</view>
+        <view class="settings-hint">菜单、加料、门店、优惠券的初始数据都在这里。升级后缺优惠券或菜品时，可以重新写入一次。</view>
+        <view class="settings-reset" bindtap="onReseed">重新写入初始数据</view>
+      </view>
     </block>
   </block>
 </view>

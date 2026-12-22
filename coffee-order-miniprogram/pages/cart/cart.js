@@ -61,9 +61,25 @@ Page({
       total: summary.total,
       count: summary.count,
       currentShop: shop,
-      availablePoints: profile.points
+      availablePoints: this.data.cloudEnabled
+        ? (this.cloudAssets ? this.cloudAssets.points : 0)
+        : profile.points
     })
     // 券包依赖结算结果（要标出哪张券实际生效），所以必须在结算之后重建
+    if (this.data.cloudEnabled) {
+      cloud.call('getMyAssets').then((assets) => {
+        this.cloudAssets = assets
+        this.setData({
+          availablePoints: assets.points || 0
+        }, () => {
+          this.refreshSettlement()
+        })
+      }).catch(() => {
+        this.cloudAssets = null
+        this.refreshSettlement()
+      })
+      return
+    }
     this.refreshSettlement()
   },
 
@@ -109,6 +125,47 @@ Page({
     }).filter(Boolean)
   },
 
+  buildCloudCouponBag(appliedId, isAuto) {
+    const cart = store.getCart()
+    const subtotal = store.cartTotal(cart).total
+    const assets = this.cloudAssets || { coupons: [], owned: [] }
+    const catalog = {}
+    ;(assets.coupons || []).forEach(function (coupon) {
+      catalog[coupon.id] = coupon
+    })
+    const activeId = appliedId || ''
+    const auto = isAuto === true
+
+    return (assets.owned || []).map(function (item) {
+      const coupon = catalog[item.couponId]
+      if (!coupon) {
+        return null
+      }
+      const expired = coupons.isExpired(coupon)
+      const usable = !item.used && !expired && coupons.isUsable(coupon, subtotal, cart)
+      const discount = usable ? coupons.couponDiscount(coupon, subtotal, cart) : 0
+      const applied = usable && coupon.id === activeId
+      return {
+        id: coupon.id,
+        title: coupon.title,
+        type: coupon.type,
+        threshold: coupon.threshold,
+        scope: coupon.scope,
+        used: item.used,
+        expired: expired,
+        usable: usable,
+        discount: discount,
+        applied: applied,
+        autoTag: applied && auto,
+        tip: item.used
+          ? '已使用'
+          : (expired
+            ? '已过期'
+            : (usable ? '' : (subtotal < (Number(coupon.threshold) || 0) ? '未达使用门槛' : '本单不适用')))
+      }
+    }).filter(Boolean)
+  },
+
   /**
    * 用 store.calcSettlement 计算明细，保证展示与实付一致。
    */
@@ -117,19 +174,65 @@ Page({
       const summary = store.cartTotal(this.data.cart)
       const shopId = this.data.currentShop ? this.data.currentShop.id : shops.DEFAULT_SHOP_ID
       const deliveryFee = store.calcDeliveryFee(this.data.pickupType, shopId, summary.total)
+      const cart = this.data.cart
+      const assets = this.cloudAssets || { points: 0, coupons: [], owned: [] }
+      const catalog = {}
+      ;(assets.coupons || []).forEach(function (coupon) {
+        catalog[coupon.id] = coupon
+      })
+      const ownedCoupons = (assets.owned || []).filter(function (item) {
+        return !item.used
+      }).map(function (item) {
+        return catalog[item.couponId]
+      }).filter(Boolean)
+
+      const selected = this.data.selectedCouponId
+      let applied = null
+      if (selected === 'none') {
+        applied = null
+      } else if (selected) {
+        const preferred = ownedCoupons.filter(function (coupon) {
+          return coupon.id === selected
+        })[0]
+        applied = preferred && coupons.isUsable(preferred, summary.total, cart)
+          ? preferred
+          : coupons.bestCoupon(ownedCoupons, summary.total, cart)
+      } else {
+        applied = coupons.bestCoupon(ownedCoupons, summary.total, cart)
+      }
+
+      const couponDiscountValue = applied ? coupons.couponDiscount(applied, summary.total, cart) : 0
+      const afterCoupon = Math.max(0, summary.total - couponDiscountValue)
+      let pointsUsed = 0
+      let pointsAmount = 0
+      if (this.data.usePoints) {
+        const redeem = user.pointsRedeem(assets.points || 0, afterCoupon)
+        pointsUsed = redeem.points
+        pointsAmount = redeem.amount
+      }
+      const total = Math.max(0, afterCoupon - pointsAmount + deliveryFee)
+      const appliedCouponId = applied ? applied.id : ''
+      const couponMode = selected === 'none' ? 'none' : (selected ? 'manual' : 'auto')
+      const couponBag = this.buildCloudCouponBag(appliedCouponId, couponMode === 'auto')
+      let usableCount = 0
+      couponBag.forEach(function (item) {
+        if (item.usable) {
+          usableCount += 1
+        }
+      })
+
       this.setData({
         subtotal: summary.total,
-        total: summary.total + deliveryFee,
+        total: total,
         deliveryFee: deliveryFee,
-        couponDiscount: 0,
-        couponTitle: '',
-        pointsUsed: 0,
-        pointsAmount: 0,
-        usePoints: false,
-        appliedCouponId: '',
-        couponMode: 'none',
-        couponBag: [],
-        usableCouponCount: 0
+        couponDiscount: couponDiscountValue,
+        couponTitle: applied ? applied.title : '',
+        pointsUsed: pointsUsed,
+        pointsAmount: pointsAmount,
+        appliedCouponId: appliedCouponId,
+        couponMode: couponMode,
+        couponBag: couponBag,
+        usableCouponCount: usableCount
       })
       return
     }
@@ -303,6 +406,8 @@ Page({
         pickupTime: this.data.pickupTime,
         note: this.data.note,
         shopId: shopId,
+        couponId: this.data.selectedCouponId || '',
+        usePoints: this.data.usePoints,
         items: this.data.cart.map((item) => ({
           id: item.id,
           size: item.size,

@@ -129,3 +129,13 @@ page {
   font-size: 22rpx;
   line-height: 34rpx;
 }
+
+.settings-reset {
+  margin-top: 20rpx;
+  padding: 22rpx;
+  border-radius: 16rpx;
+  background-color: #6f4e37;
+  color: #ffffff;
+  text-align: center;
+  font-size: 24rpx;
+}

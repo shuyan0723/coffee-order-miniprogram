@@ -4,7 +4,7 @@ cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 const db = cloud.database()
 const seed = require('./data')
 
-const COLLECTIONS = ['dishes', 'extras', 'shops', 'orders', 'settings']
+const COLLECTIONS = ['dishes', 'extras', 'shops', 'coupons', 'users', 'userCoupons', 'orders', 'settings']
 
 async function ensureCollections() {
   if (typeof db.createCollection !== 'function') {
@@ -62,6 +62,12 @@ exports.main = async () => {
       await db.collection('shops').doc(shop.id).set({ data: doc })
     }
 
+    for (const coupon of seed.coupons || []) {
+      const doc = Object.assign({}, coupon)
+      delete doc._id
+      await db.collection('coupons').doc(coupon.id).set({ data: doc })
+    }
+
     if (!openids.length) {
       await db.collection('settings').doc('admin').set({
         data: { openids: [OPENID], updatedAt: Date.now() }
@@ -74,6 +80,7 @@ exports.main = async () => {
         dishes: seed.dishes.length,
         extras: seed.extras.length,
         shops: seed.shops.length,
+        coupons: (seed.coupons || []).length,
         admin: OPENID,
         initialized: true
       }

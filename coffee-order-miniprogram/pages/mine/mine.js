@@ -54,7 +54,72 @@ Page({
         })
       })
     }
-    this.refresh()
+    if (cloudEnabled) {
+      this.refreshCloud()
+    } else {
+      this.refresh()
+    }
+  },
+
+  refreshCloud() {
+    const profile = user.getUser()
+    const favorites = profile.favorites
+      .map((id) => getDrinkById(id))
+      .filter(Boolean)
+    const currentShop = shops.getShopById(profile.currentShopId) || shops.getNearestShop()
+
+    Promise.all([
+      cloud.call('getMyAssets'),
+      cloud.call('listMyOrders')
+    ]).then((results) => {
+      const assets = results[0] || { points: 0, coupons: [], owned: [] }
+      const orders = results[1] || []
+      const catalog = assets.coupons || []
+      const catalogMap = {}
+      catalog.forEach((coupon) => {
+        catalogMap[coupon.id] = coupon
+      })
+
+      const bag = (assets.owned || []).map((item) => {
+        const coupon = catalogMap[item.couponId]
+        if (!coupon) {
+          return null
+        }
+        const expired = coupons.isExpired(coupon)
+        return {
+          id: coupon.id,
+          title: coupon.title,
+          type: coupon.type,
+          value: coupon.value,
+          rate: coupon.rate,
+          couponLabel: this.couponLabel(coupon),
+          threshold: coupon.threshold,
+          scope: coupon.scope,
+          used: item.used,
+          expired: expired,
+          state: item.used ? '已使用' : (expired ? '已过期' : '未使用'),
+          expire: coupon.expire
+        }
+      }).filter(Boolean)
+
+      const couponCenter = catalog.map((coupon) => Object.assign({}, coupon, {
+        couponLabel: this.couponLabel(coupon),
+        expired: coupons.isExpired(coupon)
+      }))
+      const totalSpent = orders.reduce((sum, order) => sum + (order.total || 0), 0)
+
+      this.setData({
+        points: assets.points || 0,
+        orderCount: orders.length,
+        totalSpent: totalSpent,
+        couponBag: bag,
+        couponCenter: couponCenter,
+        favorites: favorites,
+        currentShop: currentShop
+      })
+    }).catch(() => {
+      this.refresh()
+    })
   },
 
   /**
@@ -125,6 +190,19 @@ Page({
    */
   onClaim(event) {
     const id = event.currentTarget.dataset.id
+    if (this.data.cloudEnabled) {
+      cloud.call('claimCoupon', { couponId: id }).then(() => {
+        this.refreshCloud()
+        wx.showToast({ title: '领取成功', icon: 'success', duration: 1500 })
+      }).catch((err) => {
+        wx.showToast({
+          title: (err && err.message) || '领取失败',
+          icon: 'none',
+          duration: 2000
+        })
+      })
+      return
+    }
     const coupon = coupons.getCouponById(id)
     if (coupon && coupons.isExpired(coupon)) {
       wx.showToast({ title: '该券已过期', icon: 'none' })

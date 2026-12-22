@@ -104,7 +104,7 @@
         </view>
       </view>
 
-      <view class="opt-group" wx:if="{{!cloudEnabled}}">
+      <view class="opt-group">
         <view class="opt-label">优惠券</view>
         <view class="row-link" bindtap="onOpenCouponPicker">
           <text class="row-link-text {{couponTitle ? 'row-link-active' : ''}}">
@@ -114,7 +114,7 @@
         </view>
       </view>
 
-      <view class="opt-group" wx:if="{{!cloudEnabled}}">
+      <view class="opt-group">
         <view class="opt-label">积分抵扣</view>
         <view class="row-link" bindtap="onTogglePoints">
           <text class="row-link-text {{usePoints ? 'row-link-active' : ''}}">
@@ -135,7 +135,7 @@
         ></textarea>
       </view>
 
-      <view class="cloud-note" wx:if="{{cloudEnabled}}">云开发版：订单由服务端计算金额，暂未启用优惠券和积分。</view>
+      <view class="cloud-note" wx:if="{{cloudEnabled}}">云开发版：优惠券和积分由服务端校验并结算。</view>
 
       <view class="bill">
         <view class="bill-row">

@@ -101,5 +101,32 @@ Page({
         })
       }
     })
+  },
+
+  onReseed() {
+    if (!this.data.isAdmin) {
+      return
+    }
+    wx.showModal({
+      title: '重新写入初始数据',
+      content: '会覆盖菜品、加料、门店、优惠券的初始数据，不影响订单。确定继续吗？',
+      success: (res) => {
+        if (!res.confirm) {
+          return
+        }
+        wx.showLoading({ title: '写入中', mask: true })
+        cloud.call('initData', {}).then(() => {
+          wx.hideLoading()
+          wx.showToast({ title: '初始数据已更新', icon: 'success' })
+        }).catch((err) => {
+          wx.hideLoading()
+          wx.showToast({
+            title: (err && err.message) || '更新失败',
+            icon: 'none',
+            duration: 2000
+          })
+        })
+      }
+    })
   }
 })

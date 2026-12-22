@@ -24,6 +24,9 @@ module.exports = {
 - `dishes`
 - `extras`
 - `shops`
+- `coupons`
+- `users`
+- `userCoupons`
 - `orders`
 - `settings`
 
@@ -32,7 +35,7 @@ module.exports = {
 | 集合 | 权限 |
 |---|---|
 | `dishes` / `extras` / `shops` | 所有用户可读（点单页要读菜单） |
-| `orders` / `settings` | 所有用户不可读写（客户端只通过云函数访问） |
+| `orders` / `settings` / `coupons` / `users` / `userCoupons` | 所有用户不可读写（客户端只通过云函数访问） |
 
 `initData` 会尝试自动建集合；如果当前环境不支持自动建，请先按上表手动建好。
 
@@ -50,6 +53,8 @@ module.exports = {
 - `manageAdmin`
 - `setDishAvailable`
 - `cancelOrder`
+- `getMyAssets`
+- `claimCoupon`
 
 `project.config.json` 里已经配置了：
 
@@ -65,10 +70,12 @@ module.exports = {
 1. 用你自己的微信打开小程序；
 2. 进入「我的」→ 底部「商家入口」；
 3. 第一次会提示「尚未初始化」，点「初始化云数据，并把我设为管理员」；
-4. `initData` 会写入 9 款饮品、4 个加料、4 家门店，并把当前 openid 写进 `settings/admin`；
+4. `initData` 会写入 9 款饮品、4 个加料、4 家门店、5 张优惠券，并把当前 openid 写进 `settings/admin`；
 5. 再进「商家入口」，就能看到订单列表。
 6. 商家入口顶部点「管理员」进入管理员设置，可以复制自己的 openid、添加或移除其他管理员；
 7. 商家入口顶部点「菜单」可以上下架饮品；非管理员看不到商家入口。
+
+> 如果环境是升级上来的，缺少 `coupons` / `users` / `userCoupons` 集合或优惠券数据，管理员可以在「管理员设置」里点「重新写入初始数据」，或重新调用一次 `initData`。
 
 > 初始化只应在自己的环境里做。一旦 `settings/admin` 写入了管理员，其他微信号再点初始化会被拒绝。
 
@@ -86,7 +93,7 @@ module.exports = {
 |---|---|
 | `initData` | 初始化菜品/加料/门店，首次调用者成为管理员 |
 | `login` | 返回当前 openid 和是否管理员，方便调试 |
-| `createOrder` | 服务端重新计算价格、校验规格/加料、写订单、返回取餐号 |
+| `createOrder` | 服务端重新计算价格、校验规格/加料/优惠券/积分、写订单、返回取餐号 |
 | `listMyOrders` | 顾客查看自己的订单 |
 | `getOrder` | 顾客查看单个订单（校验归属） |
 | `listAdminOrders` | 商家查看全部订单（校验管理员） |
@@ -94,6 +101,8 @@ module.exports = {
 | `manageAdmin` | 管理员列表、添加管理员、移除管理员（校验管理员） |
 | `setDishAvailable` | 管理员上下架菜品（校验管理员） |
 | `cancelOrder` | 顾客取消待接单订单，管理员取消待接单/制作中订单 |
+| `getMyAssets` | 返回当前用户的积分、券包和优惠券目录 |
+| `claimCoupon` | 领取优惠券到券包（同一张券不能重复领） |
 
 ## 7. 当前云开发版的范围
 
@@ -103,6 +112,7 @@ module.exports = {
 - 规格（杯型/温度/甜度/加料）；
 - 服务端算价、订单号、取餐号、状态时间线；
 - 顾客端和商家端跨设备同步；
+- 云端优惠券和积分：领取、券包、最优券、积分抵扣、积分发放，均由云函数结算；
 - 管理员 openid 白名单、我的页角色显示、管理员设置（添加/移除管理员）；
 - 商家订单看板、状态/日期筛选、订单搜索、今日金额；
 - 取消订单：顾客可取消待接单订单，管理员可取消待接单/制作中订单；
@@ -112,7 +122,6 @@ module.exports = {
 
 暂未接入：
 
-- 优惠券、积分（客户端在云开发模式下隐藏了这两个入口）；
 - 真实微信支付（需要企业/个体户主体和微信支付商户号）；
 - 打印、退款、会员、报表。
 
