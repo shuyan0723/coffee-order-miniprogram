@@ -3,23 +3,25 @@ const cloud = require('wx-server-sdk')
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 const db = cloud.database()
 
-async function isAdmin(openid) {
+async function getAdmin() {
   try {
     const res = await db.collection('settings').doc('admin').get()
-    const openids = (res.data && res.data.openids) || []
-    return openids.indexOf(openid) > -1
+    return res.data || null
   } catch (e) {
-    return false
+    return null
   }
 }
 
 exports.main = async () => {
   const { OPENID } = cloud.getWXContext()
+  const admin = await getAdmin()
+  const openids = admin && Array.isArray(admin.openids) ? admin.openids : []
   return {
     ok: true,
     data: {
       openid: OPENID || '',
-      isAdmin: OPENID ? await isAdmin(OPENID) : false
+      isAdmin: !!(OPENID && openids.indexOf(OPENID) > -1),
+      adminInitialized: openids.length > 0
     }
   }
 }

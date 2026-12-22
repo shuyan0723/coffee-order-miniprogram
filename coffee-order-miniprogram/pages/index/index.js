@@ -3,6 +3,7 @@ const store = require('../../utils/store')
 const shops = require('../../utils/shops')
 const user = require('../../utils/user')
 const cloud = require('../../utils/cloud')
+const dishState = require('../../utils/dishState')
 
 const calcPrice = store.calcPrice
 const TABLE_OPTIONS = Array.from({ length: 20 }, function (_, index) {
@@ -48,6 +49,7 @@ Page({
     showFavorites: false,
     favoriteIds: [],
     allDrinks: [],
+    dishesLoaded: false,
     // 云开发模式
     cloudEnabled: false,
     tableNo: '1',
@@ -70,6 +72,7 @@ Page({
   onShow() {
     this.refreshCart()
     this.refreshShop()
+    this.loadDishes()
     if (this.data.cloudEnabled) {
       const tableNo = String(wx.getStorageSync('coffee_table_no') || '1')
       this.setData({ tableNo: tableNo, tableIndex: Math.max(0, Number(tableNo) - 1) })
@@ -79,13 +82,13 @@ Page({
 
   loadDishes() {
     const finish = (drinks) => {
-      this.setData({ allDrinks: drinks }, () => {
-        this.applyFilter('all')
+      this.setData({ allDrinks: drinks, dishesLoaded: true }, () => {
+        this.applyFilter(this.data.currentCategory || 'all')
       })
     }
 
     if (!this.data.cloudEnabled) {
-      finish(MENU.slice())
+      finish(dishState.applyOverrides(MENU.slice()))
       return
     }
 
@@ -95,9 +98,9 @@ Page({
         delete item._id
         return item
       })
-      finish(drinks.length ? drinks : MENU.slice())
+      finish(drinks.filter((dish) => dish.available !== false))
     }).catch(() => {
-      finish(MENU.slice())
+      finish(dishState.applyOverrides(MENU.slice()))
     })
   },
 
@@ -108,7 +111,7 @@ Page({
   },
 
   applyFilter(categoryId) {
-    const source = this.data.allDrinks && this.data.allDrinks.length
+    const source = this.data.dishesLoaded
       ? this.data.allDrinks
       : MENU
     let drinks = categoryId === 'all'
@@ -204,7 +207,7 @@ Page({
   onOpenPanel(event) {
     // drink-card 是自定义组件，id 通过 triggerEvent 的 detail 传入（非 dataset）
     const id = event.detail && event.detail.id
-    const source = this.data.allDrinks && this.data.allDrinks.length
+    const source = this.data.dishesLoaded
       ? this.data.allDrinks
       : MENU
     const drink = source.filter((item) => item.id === id)[0]

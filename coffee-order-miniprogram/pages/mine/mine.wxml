@@ -1,6 +1,9 @@
 <view class="page-body">
   <view class="hero">
-    <view class="hero-name">拾光会员</view>
+    <view class="hero-main">
+      <view class="hero-name">拾光会员</view>
+      <view class="hero-role">{{adminRoleText}}</view>
+    </view>
     <view class="hero-points">
       <text class="hero-points-num">{{points}}</text>
       <text class="hero-points-label">当前积分</text>
@@ -98,7 +101,7 @@
   <view class="quick-row">
     <view class="quick-btn" bindtap="onGoMenu">去点单</view>
     <view class="quick-btn" bindtap="onGoOrders">我的订单</view>
-    <view class="quick-btn" bindtap="onGoAdmin">商家入口</view>
+    <view class="quick-btn" wx:if="{{showAdminEntry}}" bindtap="onGoAdmin">商家入口</view>
   </view>
 
   <shop-picker

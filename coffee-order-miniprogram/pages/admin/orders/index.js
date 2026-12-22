@@ -11,6 +11,14 @@ function nextStatus(status) {
   return FLOW[index + 1]
 }
 
+function todayText() {
+  const date = new Date()
+  const pad = function (n) {
+    return n < 10 ? '0' + n : '' + n
+  }
+  return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate())
+}
+
 Page({
   data: {
     orders: [],
@@ -19,7 +27,23 @@ Page({
     errorCode: '',
     initialized: false,
     flow: FLOW,
-    cloudEnabled: false
+    cloudEnabled: false,
+    filter: 'all',
+    filters: [
+      { id: 'all', name: '全部' },
+      { id: '待接单', name: '待接单' },
+      { id: '制作中', name: '制作中' },
+      { id: '待取餐', name: '待取餐' },
+      { id: '已完成', name: '已完成' }
+    ],
+    stats: {
+      total: 0,
+      pending: 0,
+      making: 0,
+      ready: 0,
+      done: 0,
+      todayRevenue: 0
+    }
   },
 
   onShow() {
@@ -66,13 +90,14 @@ Page({
         timeline: order.timeline || [],
         nextStatus: nextStatus(order.status)
       }))
+      this.allOrders = orders
       this.setData({
-        orders: orders,
         error: '',
         errorCode: '',
         loading: false,
         initialized: true
       })
+      this.applyFilter()
       return
     }
     if (!silent) {
@@ -99,13 +124,14 @@ Page({
       }
       this.lastOrderNo = newestNo || this.lastOrderNo
 
+      this.allOrders = orders
       this.setData({
-        orders: orders,
         error: '',
         errorCode: '',
         loading: false,
         initialized: true
       })
+      this.applyFilter()
     }).catch((err) => {
       this.setData({
         loading: false,
@@ -117,6 +143,54 @@ Page({
 
   onRefresh() {
     this.load()
+  },
+
+  applyFilter() {
+    const all = this.allOrders || []
+    const today = todayText()
+    const stats = {
+      total: all.length,
+      pending: 0,
+      making: 0,
+      ready: 0,
+      done: 0,
+      todayRevenue: 0
+    }
+    all.forEach(function (order) {
+      if (order.status === '待接单') stats.pending += 1
+      if (order.status === '制作中') stats.making += 1
+      if (order.status === '待取餐') stats.ready += 1
+      if (order.status === '已完成') stats.done += 1
+      if (order.createdAt && String(order.createdAt).indexOf(today) === 0) {
+        stats.todayRevenue += Number(order.total) || 0
+      }
+    })
+
+    const filter = this.data.filter
+    const orders = filter === 'all'
+      ? all
+      : all.filter(function (order) {
+        return order.status === filter
+      })
+    this.setData({ orders: orders, stats: stats })
+  },
+
+  onSelectFilter(event) {
+    const id = event.currentTarget.dataset.id
+    if (!id) {
+      return
+    }
+    this.setData({ filter: id }, () => {
+      this.applyFilter()
+    })
+  },
+
+  onGoMenu() {
+    wx.navigateTo({ url: '/pages/admin/menu/index' })
+  },
+
+  onGoSettings() {
+    wx.navigateTo({ url: '/pages/admin/settings/index' })
   },
 
   onInitData() {

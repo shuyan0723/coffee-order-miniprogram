@@ -47,6 +47,8 @@ module.exports = {
 - `getOrder`
 - `listAdminOrders`
 - `updateOrderStatus`
+- `manageAdmin`
+- `setDishAvailable`
 
 `project.config.json` 里已经配置了：
 
@@ -64,6 +66,8 @@ module.exports = {
 3. 第一次会提示「尚未初始化」，点「初始化云数据，并把我设为管理员」；
 4. `initData` 会写入 9 款饮品、4 个加料、4 家门店，并把当前 openid 写进 `settings/admin`；
 5. 再进「商家入口」，就能看到订单列表。
+6. 商家入口顶部点「管理员」进入管理员设置，可以复制自己的 openid、添加或移除其他管理员；
+7. 商家入口顶部点「菜单」可以上下架饮品；非管理员看不到商家入口。
 
 > 初始化只应在自己的环境里做。一旦 `settings/admin` 写入了管理员，其他微信号再点初始化会被拒绝。
 
@@ -86,6 +90,8 @@ module.exports = {
 | `getOrder` | 顾客查看单个订单（校验归属） |
 | `listAdminOrders` | 商家查看全部订单（校验管理员） |
 | `updateOrderStatus` | 商家推进订单状态并写时间线（校验状态流转） |
+| `manageAdmin` | 管理员列表、添加管理员、移除管理员（校验管理员） |
+| `setDishAvailable` | 管理员上下架菜品（校验管理员） |
 
 ## 7. 当前云开发版的范围
 
@@ -95,7 +101,9 @@ module.exports = {
 - 规格（杯型/温度/甜度/加料）；
 - 服务端算价、订单号、取餐号、状态时间线；
 - 顾客端和商家端跨设备同步；
-- 管理员 openid 白名单。
+- 管理员 openid 白名单、我的页角色显示、管理员设置（添加/移除管理员）；
+- 商家订单看板、状态筛选、今日金额；
+- 菜单上下架（售罄后顾客端隐藏，云端下单也会拒绝）。
 
 注意：点单页的菜单从云 `dishes` 读取，但加料和门店目前仍用本地的 `utils/menu.js`、`utils/shops.js`；如果改了加料价格或门店配送费，要同步更新云 `extras` / `shops` 集合，否则展示价和服务端算价会不一致。
 

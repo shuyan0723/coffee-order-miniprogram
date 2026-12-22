@@ -6,7 +6,9 @@
     "pages/mine/mine",
     "pages/detail/detail",
     "pages/success/success",
-    "pages/admin/orders/index"
+    "pages/admin/orders/index",
+    "pages/admin/menu/index",
+    "pages/admin/settings/index"
   ],
   "window": {
     "backgroundTextStyle": "light",

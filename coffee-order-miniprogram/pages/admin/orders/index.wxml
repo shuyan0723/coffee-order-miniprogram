@@ -4,8 +4,43 @@
       <view class="admin-title">商家订单</view>
       <view class="admin-sub">{{cloudEnabled ? '每 3 秒自动刷新 · 新订单会震动提醒' : '本地演示模式：订单来自当前手机，可直接推进状态'}}</view>
     </view>
-    <view class="admin-refresh" bindtap="onRefresh">刷新</view>
+    <view class="admin-tools">
+      <view class="admin-refresh" bindtap="onRefresh">刷新</view>
+      <view class="admin-refresh" bindtap="onGoMenu">菜单</view>
+      <view class="admin-refresh" wx:if="{{cloudEnabled}}" bindtap="onGoSettings">管理员</view>
+    </view>
   </view>
+
+  <view class="admin-stats">
+    <view class="admin-stat">
+      <view class="admin-stat-num">{{stats.pending}}</view>
+      <view class="admin-stat-label">待接单</view>
+    </view>
+    <view class="admin-stat">
+      <view class="admin-stat-num">{{stats.making}}</view>
+      <view class="admin-stat-label">制作中</view>
+    </view>
+    <view class="admin-stat">
+      <view class="admin-stat-num">{{stats.ready}}</view>
+      <view class="admin-stat-label">待取餐</view>
+    </view>
+    <view class="admin-stat">
+      <view class="admin-stat-num">¥{{stats.todayRevenue}}</view>
+      <view class="admin-stat-label">今日金额</view>
+    </view>
+  </view>
+
+  <scroll-view class="admin-filter-bar" scroll-x="true" show-scrollbar="false">
+    <view class="admin-filters">
+      <view
+        class="admin-filter {{filter === item.id ? 'admin-filter-active' : ''}}"
+        wx:for="{{filters}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onSelectFilter"
+      >{{item.name}}</view>
+    </view>
+  </scroll-view>
 
   <view class="admin-error" wx:if="{{error}}">
     <view class="admin-error-text">{{error}}</view>

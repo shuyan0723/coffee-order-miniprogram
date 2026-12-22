@@ -17,11 +17,43 @@ Page({
     showShopPicker: false,
     // 领券中心
     couponCenter: coupons.COUPONS,
-    cloudEnabled: false
+    cloudEnabled: false,
+    isAdmin: false,
+    adminInitialized: false,
+    adminRoleText: '本地演示',
+    openid: '',
+    showAdminEntry: true
   },
 
   onShow() {
-    this.setData({ cloudEnabled: cloud.isEnabled() })
+    const cloudEnabled = cloud.isEnabled()
+    this.setData({ cloudEnabled: cloudEnabled })
+    if (!cloudEnabled) {
+      this.setData({
+        isAdmin: true,
+        adminInitialized: false,
+        adminRoleText: '本地演示',
+        showAdminEntry: true
+      })
+    } else {
+      cloud.call('login').then((role) => {
+        const isAdmin = !!role.isAdmin
+        const initialized = !!role.adminInitialized
+        this.setData({
+          isAdmin: isAdmin,
+          adminInitialized: initialized,
+          openid: role.openid || '',
+          adminRoleText: isAdmin ? '管理员' : (initialized ? '普通顾客' : '待初始化管理员'),
+          showAdminEntry: isAdmin || !initialized
+        })
+      }).catch(() => {
+        this.setData({
+          isAdmin: false,
+          adminRoleText: '普通顾客',
+          showAdminEntry: false
+        })
+      })
+    }
     this.refresh()
   },
 

@@ -1,0 +1,43 @@
+<view class="settings-page">
+  <view class="settings-head">
+    <view class="settings-title">管理员设置</view>
+    <view class="settings-sub">管理员微信才能看订单、改菜单、加其他管理员</view>
+  </view>
+
+  <view class="settings-tip" wx:if="{{!cloudEnabled}}">本地演示模式不需要管理员设置；接入云开发后这里会显示管理员列表。</view>
+
+  <block wx:if="{{cloudEnabled}}">
+    <view class="settings-card">
+      <view class="settings-label">我的 openid</view>
+      <view class="settings-openid">{{openid}}</view>
+      <view class="settings-copy" bindtap="onCopy">复制</view>
+      <view class="settings-role">{{isAdmin ? '当前身份：管理员' : '当前身份：普通顾客'}}</view>
+    </view>
+
+    <view class="settings-error" wx:if="{{error}}">{{error}}</view>
+
+    <block wx:if="{{isAdmin}}">
+      <view class="settings-card">
+        <view class="settings-label">管理员列表（{{admins.length}}）</view>
+        <view class="settings-admin" wx:for="{{admins}}" wx:key="*this">
+          <text class="settings-admin-id">{{item}}</text>
+          <view class="settings-remove" wx:if="{{item !== openid}}" data-id="{{item}}" bindtap="onRemove">移除</view>
+        </view>
+      </view>
+
+      <view class="settings-card">
+        <view class="settings-label">添加管理员</view>
+        <view class="settings-add-row">
+          <input
+            class="settings-input"
+            placeholder="粘贴对方的 openid"
+            value="{{newOpenid}}"
+            bindinput="onInput"
+          />
+          <view class="settings-add" bindtap="onAdd">添加</view>
+        </view>
+        <view class="settings-hint">让对方打开「管理员设置」复制自己的 openid，再粘贴到这里。</view>
+      </view>
+    </block>
+  </block>
+</view>

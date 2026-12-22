@@ -1,0 +1,25 @@
+<view class="menu-page">
+  <view class="menu-head">
+    <view class="menu-title">菜单管理</view>
+    <view class="menu-sub">{{cloudEnabled ? '关闭后顾客端不显示，云端下单也会拒绝' : '本地演示：上下架状态保存在当前手机'}}</view>
+  </view>
+
+  <view class="menu-error" wx:if="{{error}}">{{error}}</view>
+
+  <view class="menu-item" wx:for="{{dishes}}" wx:key="id">
+    <text class="menu-emoji">{{item.emoji}}</text>
+    <view class="menu-main">
+      <view class="menu-name">{{item.name}}</view>
+      <view class="menu-price">¥{{item.price}}</view>
+    </view>
+    <view class="menu-state {{item.available ? '' : 'menu-state-off'}}">{{item.available ? '在售' : '已售罄'}}</view>
+    <switch
+      checked="{{item.available}}"
+      data-id="{{item.id}}"
+      bindchange="onToggle"
+      color="#6F4E37"
+    />
+  </view>
+
+  <view class="menu-empty" wx:if="{{!error && dishes.length === 0}}">暂无菜品</view>
+</view>

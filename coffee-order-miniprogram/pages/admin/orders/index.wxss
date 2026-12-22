@@ -154,3 +154,65 @@ page {
   text-align: center;
   font-size: 26rpx;
 }
+
+.admin-tools {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.admin-tools .admin-refresh {
+  margin-left: 10rpx;
+}
+
+.admin-stats {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 18rpx;
+  padding: 20rpx 12rpx;
+  border-radius: 24rpx;
+  background-color: #ffffff;
+  box-shadow: 0 4rpx 20rpx rgba(111, 78, 55, 0.06);
+}
+
+.admin-stat {
+  flex: 1;
+  text-align: center;
+}
+
+.admin-stat-num {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #6f4e37;
+}
+
+.admin-stat-label {
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  color: #9c8b80;
+}
+
+.admin-filter-bar {
+  width: 100%;
+  margin-bottom: 18rpx;
+  white-space: nowrap;
+}
+
+.admin-filters {
+  display: inline-flex;
+  flex-direction: row;
+}
+
+.admin-filter {
+  margin-right: 12rpx;
+  padding: 12rpx 26rpx;
+  border-radius: 999rpx;
+  background-color: #f7f3ef;
+  color: #6f4e37;
+  font-size: 24rpx;
+}
+
+.admin-filter-active {
+  background-color: #6f4e37;
+  color: #ffffff;
+}
