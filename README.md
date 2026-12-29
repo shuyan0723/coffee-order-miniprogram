@@ -67,6 +67,7 @@ node run_all_tests.js
 ## 文档
 
 - [小程序 README（新手操作 + 功能明细 + 演示脚本）](coffee-order-miniprogram/README.md)
+- [作品集展示指南（体验版、演示脚本、简历写法）](PORTFOLIO.md)
 - [7 天学习路线](coffee-order-miniprogram/docs/学习路线.md)
 - [云开发部署说明](coffee-order-miniprogram/cloudfunctions/README.md)
 - [从 0 到 1 技术博客](blog/coffee-miniprogram-0-to-1.md)
